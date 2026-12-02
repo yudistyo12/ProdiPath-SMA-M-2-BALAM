@@ -13,7 +13,7 @@ Rekomendasi merupakan **bahan pertimbangan awal**, bukan penilaian pasti tentang
 3. Backend mengambil data referensi berlabel `dataset` dari database dan membentuk profil rata-rata per alternatif serta peminatan SMA.
 4. Form menampilkan mapel sesuai peminatan: Matematika, Fisika, Kimia, dan Biologi untuk IPA; Matematika, Ekonomi, Geografi, Sosiologi, dan Sejarah untuk IPS; Matematika, Bahasa Indonesia, Bahasa Inggris, dan Bahasa Asing untuk Bahasa. SAW membandingkan mapel tersebut dengan data referensi dari peminatan yang sama, lalu menghitung kecocokan 0–100. Kesesuaian peminatan dihitung dari proporsi data referensi alternatif yang memiliki peminatan sama.
 5. SAW memberi bobot sama rata pada kriteria aktif: 9 kriteria untuk IPA/Bahasa dan 10 untuk IPS, termasuk peminatan SMA, nilai rapor, tiga minat, dan kemampuan analitis. Nilai kecocokan berbobot dijumlahkan dan alternatif diurutkan dari skor tertinggi.
-6. Website menampilkan tiga alternatif teratas beserta skor dan jumlah data rujukan. Alternatif peringkat pertama disimpan sebagai rekomendasi utama bersama profil siswa.
+6. Website menampilkan tiga alternatif teratas beserta skor dan jumlah data rujukan. Rincian skor kecocokan tiap kriteria dan bobot yang digunakan dapat dibuka pada hasil. Alternatif peringkat pertama disimpan sebagai rekomendasi utama bersama profil siswa.
 7. Administrator dapat mengimpor dataset, melihat ringkasan distribusi data, serta meninjau dan menghapus data siswa.
 
 Untuk kriteria numerik, nilai kecocokan adalah `max(0, 100 × (1 − |nilai siswa − rata-rata alternatif| / rentang kriteria))`, dengan rentang 100 untuk nilai akademik dan 4 untuk skala minat/analitis. Rata-rata mapel dihitung dari data referensi dengan peminatan yang sama. Skor akhir alternatif `i` adalah `V_i = Σ(w_j × r_ij)`; bobot awal sama rata adalah `1/9` untuk IPA/Bahasa dan `1/10` untuk IPS.
@@ -30,6 +30,7 @@ Bobot sama rata adalah **bobot awal prototipe**, bukan bobot yang telah disetuju
 - Daftar dan pencarian data siswa untuk administrator.
 - Import CSV dengan validasi kolom dan rentang nilai.
 - Perangkingan alternatif program studi menggunakan metode SAW.
+- Rincian skor kecocokan dan bobot tiap kriteria pada hasil rekomendasi.
 
 ## Teknologi
 

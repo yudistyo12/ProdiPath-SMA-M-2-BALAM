@@ -64,6 +64,24 @@ const subjectFieldsByTrack = {
   Bahasa: ['nilai_bahasa_indonesia', 'nilai_bahasa_inggris', 'nilai_bahasa_asing'],
 };
 const allGradeFields = indicators.filter((item) => item.score).map((item) => item.name);
+const criterionLabels = {
+  jurusan_sma: 'Kesesuaian peminatan SMA',
+  nilai_matematika: 'Matematika',
+  nilai_fisika: 'Fisika',
+  nilai_kimia: 'Kimia',
+  nilai_biologi: 'Biologi',
+  nilai_ekonomi: 'Ekonomi',
+  nilai_geografi: 'Geografi',
+  nilai_sosiologi: 'Sosiologi',
+  nilai_sejarah: 'Sejarah',
+  nilai_bahasa_indonesia: 'Bahasa Indonesia',
+  nilai_bahasa_inggris: 'Bahasa Inggris',
+  nilai_bahasa_asing: 'Bahasa Asing',
+  minat_teknologi: 'Minat teknologi',
+  minat_seni: 'Minat seni',
+  minat_komunikasi: 'Minat komunikasi',
+  kemampuan_analitis: 'Kemampuan analitis',
+};
 
 export default function RekomendasiSaw() {
   const [formData, setFormData] = useState(initialValues);
@@ -332,6 +350,32 @@ export default function RekomendasiSaw() {
                             <p className="mt-1 text-xs text-slate-500">
                               Berdasarkan {alternative.jumlah_data} data rujukan
                             </p>
+                            <details className="mt-3 border-t border-slate-100 pt-2">
+                              <summary className="cursor-pointer text-xs font-bold text-blue-700">
+                                Lihat rincian skor SAW
+                              </summary>
+                              <div className="mt-3">
+                                <p className="mb-2 text-xs leading-5 text-slate-500">
+                                  Bobot tiap kriteria: {(result.bobot_kriteria * 100).toFixed(2)}%.
+                                  Skor akhir menjumlahkan kecocokan tiap kriteria dikali bobotnya.
+                                </p>
+                                <ul className="space-y-2">
+                                  {Object.entries(alternative.rincian_kriteria).map(([field, score]) => (
+                                    <li key={field} className="flex items-start justify-between gap-3 text-xs">
+                                      <span className="text-slate-600">
+                                        {criterionLabels[field] || field}
+                                      </span>
+                                      <span className="shrink-0 text-right font-semibold text-slate-700">
+                                        {score.toFixed(2)}% kecocokan
+                                        <span className="ml-1 font-normal text-slate-500">
+                                          · bobot {(result.bobot_kriteria * 100).toFixed(2)}%
+                                        </span>
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </details>
                           </li>
                         ))}
                       </ol>
