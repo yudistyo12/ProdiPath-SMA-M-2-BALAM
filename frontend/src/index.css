@@ -498,6 +498,16 @@
   z-index: 1;
 }
 
+.dashboard-main {
+  background-color: #f6f9f7;
+  background-image:
+    radial-gradient(ellipse at 4% 2%, rgb(16 185 129 / 8%), transparent 26rem),
+    radial-gradient(ellipse at 94% 46%, rgb(214 168 33 / 6%), transparent 28rem),
+    radial-gradient(circle at 88% 8%, transparent 0 96px, rgb(4 120 87 / 5%) 97px 98px, transparent 99px 136px, rgb(4 120 87 / 3%) 137px 138px, transparent 139px),
+    radial-gradient(rgb(4 120 87 / 5%) 0.7px, transparent 0.8px);
+  background-size: auto, auto, auto, 20px 20px;
+}
+
 .dashboard-hero {
   background:
     radial-gradient(ellipse at 82% 0%, rgb(16 185 129 / 25%), transparent 36%),

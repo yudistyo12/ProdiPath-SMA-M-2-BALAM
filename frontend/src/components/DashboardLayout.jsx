@@ -75,7 +75,7 @@ export default function DashboardLayout({ children }) {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 overflow-y-auto">
+      <main className="dashboard-main min-w-0 flex-1 overflow-y-auto">
         <header className="sticky top-0 z-10 flex h-20 items-center border-b border-slate-200 bg-white/90 px-6 backdrop-blur sm:px-9">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">ProdiPath</p>
