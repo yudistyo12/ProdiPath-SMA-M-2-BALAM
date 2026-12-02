@@ -15,7 +15,7 @@ export default function DashboardLayout({ children }) {
 
   return (
     <div className="flex min-h-screen bg-slate-50">
-      <aside className="flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white">
+      <aside className="dashboard-sidebar flex w-64 shrink-0 flex-col border-r border-slate-200">
         <Link to="/dashboard" className="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-white p-0.5">
             <img src="/sma-m2-logo.png" alt="Logo SMA Muhammadiyah 2 Bandar Lampung" className="h-full w-full object-contain" />

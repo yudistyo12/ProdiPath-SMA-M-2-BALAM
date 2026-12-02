@@ -470,6 +470,34 @@
   --dashboard-deep-green: #064e3b;
 }
 
+.dashboard-sidebar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 92% 10%, rgb(16 185 129 / 10%), transparent 14rem),
+    radial-gradient(ellipse at 5% 72%, rgb(214 168 33 / 8%), transparent 13rem),
+    linear-gradient(180deg, #fff 0%, #fbfdfb 58%, #f5faf7 100%);
+}
+
+.dashboard-sidebar::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 88% 18%, transparent 0 42px, rgb(4 120 87 / 8%) 43px 44px, transparent 45px 67px, rgb(4 120 87 / 5%) 68px 69px, transparent 70px),
+    radial-gradient(circle at 8% 72%, transparent 0 54px, rgb(214 168 33 / 9%) 55px 56px, transparent 57px 82px, rgb(214 168 33 / 5%) 83px 84px, transparent 85px),
+    radial-gradient(rgb(4 120 87 / 7%) 0.75px, transparent 0.9px);
+  background-size: auto, auto, 18px 18px;
+  content: '';
+  pointer-events: none;
+}
+
+.dashboard-sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+
 .dashboard-hero {
   background:
     radial-gradient(ellipse at 82% 0%, rgb(16 185 129 / 25%), transparent 36%),
