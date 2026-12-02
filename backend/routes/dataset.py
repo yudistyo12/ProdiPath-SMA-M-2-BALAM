@@ -8,8 +8,8 @@ from backend.routes.auth import require_admin
 
 router = APIRouter(prefix="/api/dataset", tags=["dataset"])
 
-SCORE_COLUMNS = [
-    "nilai_matematika",
+REQUIRED_SCORE_COLUMNS = ["nilai_matematika"]
+OPTIONAL_SCORE_COLUMNS = [
     "nilai_sains",
     "nilai_sosial",
     "nilai_bahasa",
@@ -36,7 +36,7 @@ REQUIRED_COLUMNS = [
     "nisn",
     "nama",
     "jurusan_sma",
-    *SCORE_COLUMNS,
+    *REQUIRED_SCORE_COLUMNS,
     *LIKERT_COLUMNS,
     "rekomendasi_jurusan",
 ]
@@ -44,12 +44,22 @@ DATA_COLUMNS = [
     "nisn",
     "nama",
     "jurusan_sma",
-    *SCORE_COLUMNS,
+    *REQUIRED_SCORE_COLUMNS,
+    *OPTIONAL_SCORE_COLUMNS,
     *SUBJECT_SCORE_COLUMNS,
     *LIKERT_COLUMNS,
     "rekomendasi_jurusan",
 ]
 MAJOR_TRACKS = {"IPA", "IPS", "Bahasa"}
+TRACK_SUBJECT_SCORE_COLUMNS = {
+    "IPA": ["nilai_fisika", "nilai_kimia", "nilai_biologi"],
+    "IPS": ["nilai_ekonomi", "nilai_geografi", "nilai_sosiologi", "nilai_sejarah"],
+    "Bahasa": [
+        "nilai_bahasa_indonesia",
+        "nilai_bahasa_inggris",
+        "nilai_bahasa_asing",
+    ],
+}
 
 
 @router.post("/import", dependencies=[Depends(require_admin)])
@@ -110,14 +120,27 @@ async def import_dataset(file: UploadFile = File(...)):
                     raise ValueError("rekomendasi_jurusan wajib diisi.")
 
                 values = []
-                for column in SCORE_COLUMNS:
+                for column in REQUIRED_SCORE_COLUMNS:
                     value = float(row[column])
+                    if not value.is_integer() or not 0 <= value <= 100:
+                        raise ValueError(f"{column} harus bilangan bulat 0-100.")
+                    values.append(int(value))
+                for column in OPTIONAL_SCORE_COLUMNS:
+                    value = row.get(column)
+                    if pd.isna(value):
+                        values.append(None)
+                        continue
+                    value = float(value)
                     if not value.is_integer() or not 0 <= value <= 100:
                         raise ValueError(f"{column} harus bilangan bulat 0-100.")
                     values.append(int(value))
                 for column in SUBJECT_SCORE_COLUMNS:
                     value = row.get(column)
                     if pd.isna(value):
+                        if column in TRACK_SUBJECT_SCORE_COLUMNS[jurusan_sma]:
+                            raise ValueError(
+                                f"{column} wajib diisi untuk peminatan {jurusan_sma}."
+                            )
                         values.append(None)
                         continue
                     value = float(value)
@@ -136,8 +159,7 @@ async def import_dataset(file: UploadFile = File(...)):
                         nisn,
                         nama,
                         jurusan_sma,
-                        *values[: len(SCORE_COLUMNS)],
-                        *values[len(SCORE_COLUMNS):],
+                        *values,
                         recommendation,
                     ),
                 )
