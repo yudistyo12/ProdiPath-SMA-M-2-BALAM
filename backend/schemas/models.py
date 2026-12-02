@@ -44,6 +44,16 @@ class PredictionRequest(BaseModel):
     nilai_sains: int | None = Field(default=None, ge=0, le=100)
     nilai_sosial: int | None = Field(default=None, ge=0, le=100)
     nilai_bahasa: int | None = Field(default=None, ge=0, le=100)
+    nilai_fisika: int | None = Field(default=None, ge=0, le=100)
+    nilai_kimia: int | None = Field(default=None, ge=0, le=100)
+    nilai_biologi: int | None = Field(default=None, ge=0, le=100)
+    nilai_ekonomi: int | None = Field(default=None, ge=0, le=100)
+    nilai_geografi: int | None = Field(default=None, ge=0, le=100)
+    nilai_sosiologi: int | None = Field(default=None, ge=0, le=100)
+    nilai_sejarah: int | None = Field(default=None, ge=0, le=100)
+    nilai_bahasa_indonesia: int | None = Field(default=None, ge=0, le=100)
+    nilai_bahasa_inggris: int | None = Field(default=None, ge=0, le=100)
+    nilai_bahasa_asing: int | None = Field(default=None, ge=0, le=100)
     minat_teknologi: int = Field(..., ge=1, le=5)
     minat_seni: int = Field(..., ge=1, le=5)
     minat_komunikasi: int = Field(..., ge=1, le=5)
@@ -52,14 +62,28 @@ class PredictionRequest(BaseModel):
 
     @model_validator(mode="after")
     def require_subject_for_track(self):
-        track_subject = {
-            "IPA": ("nilai_sains", "Sains"),
-            "IPS": ("nilai_sosial", "Sosial"),
-            "Bahasa": ("nilai_bahasa", "Bahasa"),
+        track_subjects = {
+            "IPA": ("nilai_fisika", "nilai_kimia", "nilai_biologi"),
+            "IPS": (
+                "nilai_ekonomi",
+                "nilai_geografi",
+                "nilai_sosiologi",
+                "nilai_sejarah",
+            ),
+            "Bahasa": (
+                "nilai_bahasa_indonesia",
+                "nilai_bahasa_inggris",
+                "nilai_bahasa_asing",
+            ),
         }
-        field, subject = track_subject[self.jurusan_sma]
-        if getattr(self, field) is None:
+        missing_fields = [
+            field
+            for field in track_subjects[self.jurusan_sma]
+            if getattr(self, field) is None
+        ]
+        if missing_fields:
             raise ValueError(
-                f"Nilai {subject} wajib diisi untuk peminatan {self.jurusan_sma}."
+                f"Nilai {', '.join(missing_fields)} wajib diisi untuk peminatan "
+                f"{self.jurusan_sma}."
             )
         return self

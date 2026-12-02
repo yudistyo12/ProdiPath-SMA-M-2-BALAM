@@ -7,9 +7,6 @@ const templateHeader = [
   'nama',
   'jurusan_sma',
   'nilai_matematika',
-  'nilai_sains',
-  'nilai_sosial',
-  'nilai_bahasa',
   'nilai_fisika',
   'nilai_kimia',
   'nilai_biologi',
@@ -85,7 +82,7 @@ export default function ImportData() {
         <p className="text-sm font-semibold text-blue-700">Data referensi SPK dan analisis</p>
         <h2 className="mt-1 text-2xl font-black text-slate-900">Dataset siswa kelas XII</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-          Impor nilai rapor, minat, dan label rekomendasi. Kolom mapel khusus dapat dikosongkan jika belum tersedia. NISN yang sama akan diperbarui.
+          Isi nilai rapor sesuai peminatan, minat, dan label rekomendasi. Kolom mapel untuk peminatan lain boleh kosong. NISN yang sama akan diperbarui.
         </p>
       </section>
 
@@ -160,8 +157,8 @@ export default function ImportData() {
           <li><code className="text-slate-800">nisn, nama</code> harus terisi.</li>
           <li><code className="text-slate-800">jurusan_sma</code>: IPA, IPS, atau Bahasa.</li>
           <li>Nilai akademik: bilangan bulat 0–100.</li>
-          <li>Mapel khusus: Fisika, Kimia, Biologi; Ekonomi, Geografi, Sosiologi, Sejarah; Bahasa Indonesia, Inggris, dan Asing.</li>
-          <li>Kolom mapel khusus boleh kosong; isi sesuai nilai rapor yang tersedia.</li>
+          <li>Isi mapel sesuai peminatan: IPA, IPS, atau Bahasa.</li>
+          <li>Kolom mapel untuk peminatan lain boleh kosong.</li>
           <li>Minat dan kemampuan analitis: bilangan bulat 1–5.</li>
           <li><code className="text-slate-800">rekomendasi_jurusan</code> adalah label contoh/hasil rujukan.</li>
         </ul>

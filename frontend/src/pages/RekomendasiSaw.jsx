@@ -18,9 +18,19 @@ const initialValues = {
   persetujuan_data: false,
   jurusan_sma: 'IPA',
   nilai_matematika: 80,
-  nilai_sains: 80,
+  nilai_sains: null,
   nilai_sosial: null,
   nilai_bahasa: null,
+  nilai_fisika: 80,
+  nilai_kimia: 80,
+  nilai_biologi: 80,
+  nilai_ekonomi: null,
+  nilai_geografi: null,
+  nilai_sosiologi: null,
+  nilai_sejarah: null,
+  nilai_bahasa_indonesia: null,
+  nilai_bahasa_inggris: null,
+  nilai_bahasa_asing: null,
   minat_teknologi: 3,
   minat_seni: 3,
   minat_komunikasi: 3,
@@ -32,34 +42,49 @@ const indicators = [
   { name: 'nilai_sains', label: 'Sains', max: 100, score: true },
   { name: 'nilai_sosial', label: 'Sosial', max: 100, score: true },
   { name: 'nilai_bahasa', label: 'Bahasa', max: 100, score: true },
+  { name: 'nilai_fisika', label: 'Fisika', max: 100, score: true },
+  { name: 'nilai_kimia', label: 'Kimia', max: 100, score: true },
+  { name: 'nilai_biologi', label: 'Biologi', max: 100, score: true },
+  { name: 'nilai_ekonomi', label: 'Ekonomi', max: 100, score: true },
+  { name: 'nilai_geografi', label: 'Geografi', max: 100, score: true },
+  { name: 'nilai_sosiologi', label: 'Sosiologi', max: 100, score: true },
+  { name: 'nilai_sejarah', label: 'Sejarah', max: 100, score: true },
+  { name: 'nilai_bahasa_indonesia', label: 'Bahasa Indonesia', max: 100, score: true },
+  { name: 'nilai_bahasa_inggris', label: 'Bahasa Inggris', max: 100, score: true },
+  { name: 'nilai_bahasa_asing', label: 'Bahasa Asing', max: 100, score: true },
   { name: 'minat_teknologi', label: 'Minat pada teknologi', max: 5 },
   { name: 'minat_seni', label: 'Minat pada seni', max: 5 },
   { name: 'minat_komunikasi', label: 'Minat pada komunikasi', max: 5 },
   { name: 'kemampuan_analitis', label: 'Kemampuan analitis', max: 5 },
 ];
 
-const subjectFieldByTrack = {
-  IPA: 'nilai_sains',
-  IPS: 'nilai_sosial',
-  Bahasa: 'nilai_bahasa',
+const subjectFieldsByTrack = {
+  IPA: ['nilai_fisika', 'nilai_kimia', 'nilai_biologi'],
+  IPS: ['nilai_ekonomi', 'nilai_geografi', 'nilai_sosiologi', 'nilai_sejarah'],
+  Bahasa: ['nilai_bahasa_indonesia', 'nilai_bahasa_inggris', 'nilai_bahasa_asing'],
 };
+const allGradeFields = indicators.filter((item) => item.score).map((item) => item.name);
 
 export default function RekomendasiSaw() {
   const [formData, setFormData] = useState(initialValues);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const activeGradeFields = ['nilai_matematika', subjectFieldByTrack[formData.jurusan_sma]];
+  const activeGradeFields = [
+    'nilai_matematika',
+    ...subjectFieldsByTrack[formData.jurusan_sma],
+  ];
 
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
     if (name === 'jurusan_sma') {
-      const subjectField = subjectFieldByTrack[value];
-      setFormData((current) => ({
-        ...current,
-        jurusan_sma: value,
-        [subjectField]: current[subjectField] ?? 80,
-      }));
+      setFormData((current) => {
+        const nextValues = { ...current, jurusan_sma: value };
+        for (const field of subjectFieldsByTrack[value]) {
+          nextValues[field] = current[field] ?? 80;
+        }
+        return nextValues;
+      });
       return;
     }
 
@@ -80,13 +105,11 @@ export default function RekomendasiSaw() {
     setResult(null);
 
     try {
-      const selectedSubject = subjectFieldByTrack[formData.jurusan_sma];
-      const requestData = {
-        ...formData,
-        nilai_sains: selectedSubject === 'nilai_sains' ? formData.nilai_sains : null,
-        nilai_sosial: selectedSubject === 'nilai_sosial' ? formData.nilai_sosial : null,
-        nilai_bahasa: selectedSubject === 'nilai_bahasa' ? formData.nilai_bahasa : null,
-      };
+      const activeFields = new Set(activeGradeFields);
+      const requestData = { ...formData };
+      for (const field of allGradeFields) {
+        if (!activeFields.has(field)) requestData[field] = null;
+      }
       const response = await api.post('/predict/', requestData);
       setResult(response.data);
     } catch (err) {

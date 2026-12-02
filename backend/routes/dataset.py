@@ -37,6 +37,7 @@ REQUIRED_COLUMNS = [
     "nama",
     "jurusan_sma",
     *REQUIRED_SCORE_COLUMNS,
+    *SUBJECT_SCORE_COLUMNS,
     *LIKERT_COLUMNS,
     "rekomendasi_jurusan",
 ]

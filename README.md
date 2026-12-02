@@ -8,17 +8,17 @@ Rekomendasi merupakan **bahan pertimbangan awal**, bukan penilaian pasti tentang
 
 ## Konsep dan alur
 
-1. Siswa mengisi nama, NISN, peminatan/jurusan SMA, serta nilai Matematika dan nilai sesuai peminatannya.
+1. Siswa mengisi nama, NISN, peminatan/jurusan SMA, nilai Matematika, serta seluruh nilai mapel yang sesuai peminatannya.
 2. Siswa mengisi skala minat Teknologi, Seni, Komunikasi, dan kemampuan Analitis, lalu menyetujui penyimpanan data.
-3. Backend mengambil data referensi berlabel `dataset` dari database dan membentuk profil rata-rata untuk setiap alternatif program studi.
-4. Form menampilkan nilai Matematika dan satu nilai sesuai peminatan: Sains untuk IPA, Sosial untuk IPS, atau Bahasa untuk peminatan Bahasa. Untuk setiap alternatif, sistem menghitung kecocokan 0–100 pada 7 kriteria: peminatan SMA, dua nilai rapor tersebut, tiga minat, dan kemampuan analitis. Kecocokan numerik dihitung dari jarak terhadap profil rata-rata alternatif; kecocokan peminatan dihitung dari proporsi data referensi pada alternatif tersebut yang memiliki peminatan yang sama.
-5. Sistem menerapkan SAW dengan bobot sama rata (1/7 per kriteria), menjumlahkan nilai kecocokan berbobot, lalu mengurutkan alternatif dari skor tertinggi.
+3. Backend mengambil data referensi berlabel `dataset` dari database dan membentuk profil rata-rata per alternatif serta peminatan SMA.
+4. Form menampilkan mapel sesuai peminatan: Matematika, Fisika, Kimia, dan Biologi untuk IPA; Matematika, Ekonomi, Geografi, Sosiologi, dan Sejarah untuk IPS; Matematika, Bahasa Indonesia, Bahasa Inggris, dan Bahasa Asing untuk Bahasa. SAW membandingkan mapel tersebut dengan data referensi dari peminatan yang sama, lalu menghitung kecocokan 0–100. Kesesuaian peminatan dihitung dari proporsi data referensi alternatif yang memiliki peminatan sama.
+5. SAW memberi bobot sama rata pada kriteria aktif: 9 kriteria untuk IPA/Bahasa dan 10 untuk IPS, termasuk peminatan SMA, nilai rapor, tiga minat, dan kemampuan analitis. Nilai kecocokan berbobot dijumlahkan dan alternatif diurutkan dari skor tertinggi.
 6. Website menampilkan tiga alternatif teratas beserta skor dan jumlah data rujukan. Alternatif peringkat pertama disimpan sebagai rekomendasi utama bersama profil siswa.
 7. Administrator dapat mengimpor dataset, melihat ringkasan distribusi data, serta meninjau dan menghapus data siswa.
 
-Untuk kriteria numerik, nilai kecocokan adalah `max(0, 100 × (1 − |nilai siswa − rata-rata alternatif| / rentang kriteria))`, dengan rentang 100 untuk nilai akademik dan 4 untuk skala minat/analitis. Kesesuaian peminatan adalah persentase data referensi pada alternatif yang memiliki peminatan SMA sama. Skor akhir alternatif `i` adalah `V_i = Σ(w_j × r_ij)`; pada bobot awal sama rata, `w_j = 1/7`.
+Untuk kriteria numerik, nilai kecocokan adalah `max(0, 100 × (1 − |nilai siswa − rata-rata alternatif| / rentang kriteria))`, dengan rentang 100 untuk nilai akademik dan 4 untuk skala minat/analitis. Rata-rata mapel dihitung dari data referensi dengan peminatan yang sama. Skor akhir alternatif `i` adalah `V_i = Σ(w_j × r_ij)`; bobot awal sama rata adalah `1/9` untuk IPA/Bahasa dan `1/10` untuk IPS.
 
-Pengisian melalui web disimpan dengan sumber `kuesioner_web`; hanya nilai Matematika dan nilai sesuai peminatan yang disimpan, sedangkan kolom nilai lainnya kosong. Impor CSV disimpan sebagai `dataset` dan tetap harus memuat keempat kolom nilai akademik. Hanya data bersumber `dataset` yang digunakan sebagai profil referensi SAW; hasil rekomendasi web tidak digunakan kembali sebagai data rujukan. Data pengisian web dengan NISN yang sama memperbarui entri sebelumnya. Persetujuan penyimpanan dicatat bersama jawaban web. Persetujuan dan penggunaan data harus disampaikan dengan jelas kepada siswa sesuai arahan sekolah sebelum formulir digunakan.
+Pengisian web disimpan dengan sumber `kuesioner_web`; hanya nilai Matematika dan mapel sesuai peminatan yang disimpan. Impor CSV disimpan sebagai `dataset` dan wajib memiliki nilai untuk mapel peminatan masing-masing. Setiap alternatif perlu memiliki data referensi untuk peminatan yang dipilih, agar dapat dibandingkan. Hasil rekomendasi web tidak digunakan sebagai data rujukan. Data pengisian web dengan NISN yang sama memperbarui entri sebelumnya. Persetujuan penyimpanan dicatat bersama jawaban web. Persetujuan dan penggunaan data harus disampaikan dengan jelas kepada siswa sesuai arahan sekolah sebelum formulir digunakan.
 
 Bobot sama rata adalah **bobot awal prototipe**, bukan bobot yang telah disetujui sekolah. Kriteria, bobot, dan kelayakan data rujukan harus divalidasi bersama guru BK. Skor SAW menunjukkan kecocokan terhadap data rujukan, bukan peluang keberhasilan atau ukuran baku kemampuan siswa.
 
@@ -40,16 +40,17 @@ Bobot sama rata adalah **bobot awal prototipe**, bukan bobot yang telah disetuju
 
 ## Format dataset
 
-File `data/questionnaire_real.csv` menjadi dataset contoh. Header CSV yang digunakan:
+File `data/questionnaire_real.csv` memakai format lama dan perlu dilengkapi dengan nilai mapel rinci sebelum dapat digunakan untuk rekomendasi. Unduh template terbaru melalui halaman impor. Header utamanya:
 
 ```csv
-nisn,nama,jurusan_sma,nilai_matematika,nilai_sains,nilai_sosial,nilai_bahasa,minat_teknologi,minat_seni,minat_komunikasi,kemampuan_analitis,rekomendasi_jurusan
+nisn,nama,jurusan_sma,nilai_matematika,nilai_fisika,nilai_kimia,nilai_biologi,nilai_ekonomi,nilai_geografi,nilai_sosiologi,nilai_sejarah,nilai_bahasa_indonesia,nilai_bahasa_inggris,nilai_bahasa_asing,minat_teknologi,minat_seni,minat_komunikasi,kemampuan_analitis,rekomendasi_jurusan
 ```
 
 - `jurusan_sma`: `IPA`, `IPS`, atau `Bahasa`.
 - Nilai akademik: bilangan bulat 0–100.
-- Kolom tambahan opsional: `nilai_fisika`, `nilai_kimia`, `nilai_biologi`, `nilai_ekonomi`, `nilai_geografi`, `nilai_sosiologi`, `nilai_sejarah`, `nilai_bahasa_indonesia`, `nilai_bahasa_inggris`, dan `nilai_bahasa_asing`. Nilai ini disimpan saat diimpor; tahap ini belum mengubah kriteria SAW.
-- Semua empat kolom nilai akademik wajib tersedia pada CSV referensi, apa pun peminatan siswa.
+- Isi kolom mapel untuk peminatan pada setiap baris; kolom mapel peminatan lain dapat dikosongkan.
+- Nilai Matematika dan nilai mapel: bilangan bulat 0–100.
+- Kolom legacy `nilai_sains`, `nilai_sosial`, dan `nilai_bahasa` boleh tidak disertakan.
 - Minat dan kemampuan analitis: bilangan bulat 1–5.
 - `rekomendasi_jurusan`: nama alternatif program studi untuk pengelompokan profil referensi SAW.
 - `nisn` disimpan sebagai teks agar angka nol di depan tidak hilang.
