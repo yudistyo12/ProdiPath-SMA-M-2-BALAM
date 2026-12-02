@@ -367,6 +367,65 @@ class RecommendationFlowTests(unittest.TestCase):
         self.assertEqual(connection.fake_cursor.rows, [])
         self.assertIn("Baris 2", result["errors"][0])
 
+    def test_import_saves_optional_subject_scores(self):
+        connection = FakeConnection()
+        headers = [*dataset.REQUIRED_COLUMNS, "nilai_fisika"]
+        row = {
+            "nisn": "0000000001",
+            "nama": "Siswa Contoh",
+            "jurusan_sma": "IPA",
+            "nilai_matematika": "80",
+            "nilai_sains": "80",
+            "nilai_sosial": "80",
+            "nilai_bahasa": "80",
+            "minat_teknologi": "3",
+            "minat_seni": "3",
+            "minat_komunikasi": "3",
+            "kemampuan_analitis": "3",
+            "rekomendasi_jurusan": "Teknik Informatika",
+            "nilai_fisika": "92",
+        }
+        csv_content = (
+            ",".join(headers) + "\n" + ",".join(row[column] for column in headers) + "\n"
+        ).encode()
+        upload = UploadFile(filename="subject_scores.csv", file=BytesIO(csv_content))
+
+        with patch.object(dataset, "get_db_connection", return_value=connection):
+            result = asyncio.run(dataset.import_dataset(upload))
+
+        self.assertEqual(result["success_count"], 1)
+        imported_values = connection.fake_cursor.rows[0]
+        self.assertEqual(imported_values[7], 92)
+        self.assertTrue(all(value is None for value in imported_values[8:17]))
+
+    def test_import_rejects_out_of_range_subject_scores(self):
+        connection = FakeConnection()
+        headers = [*dataset.REQUIRED_COLUMNS, "nilai_fisika"]
+        row = [
+            "0000000001",
+            "Siswa Contoh",
+            "IPA",
+            "80",
+            "80",
+            "80",
+            "80",
+            "3",
+            "3",
+            "3",
+            "3",
+            "Teknik Informatika",
+            "101",
+        ]
+        csv_content = (",".join(headers) + "\n" + ",".join(row) + "\n").encode()
+        upload = UploadFile(filename="invalid_subject_score.csv", file=BytesIO(csv_content))
+
+        with patch.object(dataset, "get_db_connection", return_value=connection):
+            result = asyncio.run(dataset.import_dataset(upload))
+
+        self.assertEqual(result["success_count"], 0)
+        self.assertEqual(connection.fake_cursor.rows, [])
+        self.assertIn("nilai_fisika", result["errors"][0])
+
     def test_admin_guard_rejects_non_admin_tokens(self):
         token = create_access_token({"sub": "student", "role": "mahasiswa"})
 
