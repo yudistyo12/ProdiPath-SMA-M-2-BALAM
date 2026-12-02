@@ -68,7 +68,7 @@ export default function Dashboard() {
     labels: Object.keys(scoreLabels).map((key) => scoreLabels[key]),
     datasets: [{
       label: 'Nilai rata-rata',
-      data: Object.keys(scoreLabels).map((key) => averageScores[key] || 0),
+      data: Object.keys(scoreLabels).map((key) => averageScores[key] ?? null),
       backgroundColor: '#059669',
       borderRadius: 7,
     }],
@@ -85,7 +85,7 @@ export default function Dashboard() {
     labels: Object.keys(scoreLabels).map((key) => scoreLabels[key]),
     datasets: [{
       label: 'Nilai rata-rata',
-      data: Object.keys(scoreLabels).map((key) => webAverageScores[key] || 0),
+      data: Object.keys(scoreLabels).map((key) => webAverageScores[key] ?? null),
       backgroundColor: '#0f766e',
       borderRadius: 7,
     }],

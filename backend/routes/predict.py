@@ -98,13 +98,12 @@ def predict_major(request: PredictionRequest):
         "nama": nama,
         "prediksi": recommendation,
         "metode": "SAW",
-        "bobot_kriteria": 1 / 9,
+        "bobot_kriteria": 1 / len(rankings[0]["rincian_kriteria"]),
         "peringkat": rankings[:3],
         "catatan_metode": (
-            "Skor memakai bobot awal yang sama untuk 9 kriteria dan profil "
-            "program studi dari data berlabel dataset. Bobot dan data rujukan "
-            "perlu divalidasi bersama guru BK. Skor menunjukkan kecocokan, "
-            "bukan peluang keberhasilan atau akurasi rekomendasi."
+            "Skor memakai bobot sama rata untuk 7 kriteria: peminatan SMA, "
+            "Matematika, satu mata pelajaran sesuai peminatan, dan empat "
+            "kriteria minat/kemampuan. Data rujukan berasal dari baris berlabel dataset."
         ),
         "tersimpan": True,
     }

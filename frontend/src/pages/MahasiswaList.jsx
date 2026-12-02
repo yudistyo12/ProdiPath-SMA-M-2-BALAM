@@ -93,10 +93,10 @@ export default function MahasiswaList() {
                     <p className="mt-1 text-xs text-slate-500">NISN {student.nisn}</p>
                   </td>
                   <td className="p-4 text-sm text-slate-600">{student.jurusan_sma}</td>
-                  <td className="p-4 text-sm font-semibold text-slate-700">{student.nilai_matematika}</td>
-                  <td className="p-4 text-sm font-semibold text-slate-700">{student.nilai_sains}</td>
-                  <td className="p-4 text-sm font-semibold text-slate-700">{student.nilai_sosial}</td>
-                  <td className="p-4 text-sm font-semibold text-slate-700">{student.nilai_bahasa}</td>
+                  <td className="p-4 text-sm font-semibold text-slate-700">{student.nilai_matematika ?? '—'}</td>
+                  <td className="p-4 text-sm font-semibold text-slate-700">{student.nilai_sains ?? '—'}</td>
+                  <td className="p-4 text-sm font-semibold text-slate-700">{student.nilai_sosial ?? '—'}</td>
+                  <td className="p-4 text-sm font-semibold text-slate-700">{student.nilai_bahasa ?? '—'}</td>
                   <td className="p-4">
                     <span className="inline-flex rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800">{student.rekomendasi_jurusan}</span>
                   </td>

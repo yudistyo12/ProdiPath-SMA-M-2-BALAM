@@ -89,8 +89,8 @@ class RecommendationFlowTests(unittest.TestCase):
             jurusan_sma="IPA",
             nilai_matematika=85,
             nilai_sains=88,
-            nilai_sosial=75,
-            nilai_bahasa=80,
+            nilai_sosial=None,
+            nilai_bahasa=None,
             minat_teknologi=5,
             minat_seni=3,
             minat_komunikasi=3,
@@ -108,6 +108,7 @@ class RecommendationFlowTests(unittest.TestCase):
         self.assertEqual(result["nisn"], "0081234501")
         self.assertEqual(result["nama"], "Sendy Agus Priyanto")
         self.assertEqual(len(connection.fake_cursor.rows), 1)
+        self.assertEqual(connection.fake_cursor.rows[0][5:7], (None, None))
         self.assertIn("WHERE sumber_data = 'dataset'", connection.fake_cursor.queries[0])
         self.assertIn("'kuesioner_web'", connection.fake_cursor.queries[1])
         self.assertTrue(connection.fake_cursor.rows[0][-1])
@@ -115,7 +116,7 @@ class RecommendationFlowTests(unittest.TestCase):
         self.assertEqual(result["metode"], "SAW")
         self.assertEqual(result["prediksi"], "Teknik Informatika")
         self.assertEqual(result["peringkat"][0]["jumlah_data"], 1)
-        self.assertAlmostEqual(result["bobot_kriteria"], 1 / 9)
+        self.assertAlmostEqual(result["bobot_kriteria"], 1 / 7)
 
     def test_saw_ranks_closest_reference_profile_first(self):
         profile = self.reference_rows()[0]
@@ -130,7 +131,7 @@ class RecommendationFlowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "belum memiliki alternatif"):
             rank_majors(self.reference_rows()[0], [])
 
-    def test_saw_calculates_all_criterion_scores_and_weighted_total(self):
+    def test_saw_uses_only_subjects_for_the_selected_track(self):
         reference_rows = [
             {
                 "jurusan_sma": "IPA",
@@ -163,13 +164,37 @@ class RecommendationFlowTests(unittest.TestCase):
         self.assertEqual(details["jurusan_sma"], 100.0)
         self.assertEqual(details["nilai_matematika"], 80.0)
         self.assertEqual(details["nilai_sains"], 80.0)
-        self.assertEqual(details["nilai_sosial"], 100.0)
-        self.assertEqual(details["nilai_bahasa"], 100.0)
+        self.assertNotIn("nilai_sosial", details)
+        self.assertNotIn("nilai_bahasa", details)
         self.assertEqual(details["minat_teknologi"], 50.0)
         self.assertEqual(details["minat_seni"], 50.0)
         self.assertEqual(details["minat_komunikasi"], 100.0)
         self.assertEqual(details["kemampuan_analitis"], 100.0)
-        self.assertAlmostEqual(ranking["skor"], 84.44)
+        self.assertAlmostEqual(ranking["skor"], 80.0)
+
+    def test_saw_selects_the_subject_for_each_track(self):
+        track_subjects = {
+            "IPA": "nilai_sains",
+            "IPS": "nilai_sosial",
+            "Bahasa": "nilai_bahasa",
+        }
+        for track, subject in track_subjects.items():
+            with self.subTest(track=track):
+                reference = dict(self.reference_rows()[0], jurusan_sma=track)
+                profile = dict(reference)
+                profile.pop("rekomendasi_jurusan")
+                for field in track_subjects.values():
+                    if field != subject:
+                        profile.pop(field)
+
+                ranking = rank_majors(profile, [reference])[0]
+                details = ranking["rincian_kriteria"]
+
+                self.assertEqual(details[subject], 100.0)
+                self.assertIn("nilai_matematika", details)
+                for field in track_subjects.values():
+                    if field != subject:
+                        self.assertNotIn(field, details)
 
     def test_saw_track_match_uses_alternative_reference_percentage(self):
         reference_rows = [
@@ -279,6 +304,35 @@ class RecommendationFlowTests(unittest.TestCase):
                 kemampuan_analitis=3,
                 persetujuan_data=False,
             )
+
+    def test_prediction_requires_the_grade_for_the_selected_track(self):
+        grades_by_track = {
+            "IPA": {"nilai_sains": 88},
+            "IPS": {"nilai_sosial": 90},
+            "Bahasa": {"nilai_bahasa": 85},
+        }
+        common_fields = {
+            "nisn": "0081234501",
+            "nama": "Siswa Contoh",
+            "nilai_matematika": 80,
+            "nilai_sains": None,
+            "nilai_sosial": None,
+            "nilai_bahasa": None,
+            "minat_teknologi": 3,
+            "minat_seni": 3,
+            "minat_komunikasi": 3,
+            "kemampuan_analitis": 3,
+            "persetujuan_data": True,
+        }
+
+        for track, grade in grades_by_track.items():
+            with self.subTest(track=track):
+                PredictionRequest(**{**common_fields, "jurusan_sma": track, **grade})
+                with self.assertRaises(ValueError):
+                    PredictionRequest(
+                        **common_fields,
+                        jurusan_sma=track,
+                    )
 
     def test_import_accepts_the_project_dataset(self):
         connection = FakeConnection()

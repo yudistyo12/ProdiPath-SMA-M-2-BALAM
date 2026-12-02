@@ -105,13 +105,21 @@ def get_dashboard_summary():
             "distribusi_rekomendasi": distribusi_rekomendasi,
             "distribusi_jurusan_sma": distribusi_jurusan_sma,
             "rata_rata_nilai": {
-                column: round(float(averages[column] or 0), 1)
+                column: (
+                    round(float(averages[column]), 1)
+                    if averages[column] is not None
+                    else None
+                )
                 for column in SCORE_COLUMNS
             },
             "distribusi_rekomendasi_web": distribusi_rekomendasi_web,
             "distribusi_jurusan_sma_web": distribusi_jurusan_sma_web,
             "rata_rata_nilai_web": {
-                column: round(float(averages_web[column] or 0), 1)
+                column: (
+                    round(float(averages_web[column]), 1)
+                    if averages_web[column] is not None
+                    else None
+                )
                 for column in SCORE_COLUMNS
             },
         }

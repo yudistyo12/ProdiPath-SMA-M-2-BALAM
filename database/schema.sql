@@ -12,10 +12,10 @@ CREATE TABLE IF NOT EXISTS questionnaire_data (
     nisn VARCHAR(20) PRIMARY KEY,
     nama VARCHAR(100) NOT NULL,
     jurusan_sma ENUM('IPA', 'IPS', 'Bahasa') NOT NULL,
-    nilai_matematika TINYINT UNSIGNED NOT NULL,
-    nilai_sains TINYINT UNSIGNED NOT NULL,
-    nilai_sosial TINYINT UNSIGNED NOT NULL,
-    nilai_bahasa TINYINT UNSIGNED NOT NULL,
+    nilai_matematika TINYINT UNSIGNED NULL,
+    nilai_sains TINYINT UNSIGNED NULL,
+    nilai_sosial TINYINT UNSIGNED NULL,
+    nilai_bahasa TINYINT UNSIGNED NULL,
     minat_teknologi TINYINT UNSIGNED NOT NULL,
     minat_seni TINYINT UNSIGNED NOT NULL,
     minat_komunikasi TINYINT UNSIGNED NOT NULL,
@@ -36,3 +36,10 @@ CREATE TABLE IF NOT EXISTS questionnaire_data (
     CONSTRAINT chk_kemampuan_analitis CHECK (kemampuan_analitis BETWEEN 1 AND 5),
     CONSTRAINT chk_persetujuan_data CHECK (persetujuan_data IN (0, 1))
 );
+
+-- Allow web submissions to leave grades from other specializations empty.
+ALTER TABLE questionnaire_data
+    MODIFY nilai_matematika TINYINT UNSIGNED NULL,
+    MODIFY nilai_sains TINYINT UNSIGNED NULL,
+    MODIFY nilai_sosial TINYINT UNSIGNED NULL,
+    MODIFY nilai_bahasa TINYINT UNSIGNED NULL;

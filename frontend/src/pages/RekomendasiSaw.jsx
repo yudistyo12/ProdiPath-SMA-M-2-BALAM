@@ -19,8 +19,8 @@ const initialValues = {
   jurusan_sma: 'IPA',
   nilai_matematika: 80,
   nilai_sains: 80,
-  nilai_sosial: 80,
-  nilai_bahasa: 80,
+  nilai_sosial: null,
+  nilai_bahasa: null,
   minat_teknologi: 3,
   minat_seni: 3,
   minat_komunikasi: 3,
@@ -38,19 +38,36 @@ const indicators = [
   { name: 'kemampuan_analitis', label: 'Kemampuan analitis', max: 5 },
 ];
 
+const subjectFieldByTrack = {
+  IPA: 'nilai_sains',
+  IPS: 'nilai_sosial',
+  Bahasa: 'nilai_bahasa',
+};
+
 export default function RekomendasiSaw() {
   const [formData, setFormData] = useState(initialValues);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const activeGradeFields = ['nilai_matematika', subjectFieldByTrack[formData.jurusan_sma]];
 
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
+    if (name === 'jurusan_sma') {
+      const subjectField = subjectFieldByTrack[value];
+      setFormData((current) => ({
+        ...current,
+        jurusan_sma: value,
+        [subjectField]: current[subjectField] ?? 80,
+      }));
+      return;
+    }
+
     setFormData((current) => ({
       ...current,
       [name]: type === 'checkbox'
         ? checked
-        : ['jurusan_sma', 'nama', 'nisn'].includes(name)
+        : ['nama', 'nisn'].includes(name)
           ? value
           : Number(value),
     }));
@@ -63,7 +80,14 @@ export default function RekomendasiSaw() {
     setResult(null);
 
     try {
-      const response = await api.post('/predict/', formData);
+      const selectedSubject = subjectFieldByTrack[formData.jurusan_sma];
+      const requestData = {
+        ...formData,
+        nilai_sains: selectedSubject === 'nilai_sains' ? formData.nilai_sains : null,
+        nilai_sosial: selectedSubject === 'nilai_sosial' ? formData.nilai_sosial : null,
+        nilai_bahasa: selectedSubject === 'nilai_bahasa' ? formData.nilai_bahasa : null,
+      };
+      const response = await api.post('/predict/', requestData);
       setResult(response.data);
     } catch (err) {
       setError(err.response?.data?.detail || 'Rekomendasi belum dapat diproses. Silakan coba lagi.');
@@ -195,7 +219,7 @@ export default function RekomendasiSaw() {
               <span className="recommendation-chip rounded-full px-3 py-1.5 text-xs font-bold">Rentang 0–100</span>
             </div>
             <div className="grid gap-x-7 gap-y-5 sm:grid-cols-2">
-              {indicators.filter((item) => item.score).map((item) => (
+              {indicators.filter((item) => activeGradeFields.includes(item.name)).map((item) => (
                 <SliderField key={item.name} item={item} value={formData[item.name]} onChange={handleChange} />
               ))}
             </div>

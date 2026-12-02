@@ -4,24 +4,27 @@ from typing import Mapping, Sequence
 
 
 TRACKS = {"IPA", "IPS", "Bahasa"}
-NUMERIC_CRITERIA = (
+TRACK_SUBJECT_CRITERIA = {
+    "IPA": ("nilai_sains", "Nilai Sains"),
+    "IPS": ("nilai_sosial", "Nilai Sosial"),
+    "Bahasa": ("nilai_bahasa", "Nilai Bahasa"),
+}
+ACADEMIC_CRITERIA = (
     ("nilai_matematika", "Nilai Matematika", 100),
     ("nilai_sains", "Nilai Sains", 100),
     ("nilai_sosial", "Nilai Sosial", 100),
     ("nilai_bahasa", "Nilai Bahasa", 100),
+)
+INTEREST_CRITERIA = (
     ("minat_teknologi", "Minat Teknologi", 4),
     ("minat_seni", "Minat Seni", 4),
     ("minat_komunikasi", "Minat Komunikasi", 4),
     ("kemampuan_analitis", "Kemampuan Analitis", 4),
 )
-CRITERIA = (("jurusan_sma", "Kesesuaian Peminatan SMA", 1),) + tuple(
-    (field, label, maximum_difference)
-    for field, label, maximum_difference in NUMERIC_CRITERIA
-)
-EQUAL_WEIGHT = 1 / len(CRITERIA)
 REFERENCE_COLUMNS = (
     "jurusan_sma",
-    *(field for field, _, _ in NUMERIC_CRITERIA),
+    *(field for field, _, _ in ACADEMIC_CRITERIA),
+    *(field for field, _, _ in INTEREST_CRITERIA),
     "rekomendasi_jurusan",
 )
 
@@ -46,7 +49,7 @@ def rank_majors(
         if not major or track not in TRACKS:
             raise ValueError(f"Data referensi baris {row_number} tidak valid.")
 
-        for field, _, _ in NUMERIC_CRITERIA:
+        for field, _, _ in (*ACADEMIC_CRITERIA, *INTEREST_CRITERIA):
             try:
                 value = float(row[field])
             except (TypeError, ValueError) as exc:
@@ -64,17 +67,37 @@ def rank_majors(
 
     try:
         student_track = str(profile["jurusan_sma"]).strip()
+    except KeyError as exc:
+        raise ValueError("Profil siswa tidak lengkap untuk perhitungan SAW.") from exc
+    if student_track not in TRACKS:
+        raise ValueError("Profil siswa tidak valid untuk perhitungan SAW.")
+
+    try:
+        selected_subject = TRACK_SUBJECT_CRITERIA[student_track][0]
+        active_numeric_criteria = (
+            ACADEMIC_CRITERIA[0],
+            next(
+                criterion
+                for criterion in ACADEMIC_CRITERIA
+                if criterion[0] == selected_subject
+            ),
+            *INTEREST_CRITERIA,
+        )
         student_values = {
-            field: float(profile[field]) for field, _, _ in NUMERIC_CRITERIA
+            field: float(profile[field])
+            for field, _, _ in active_numeric_criteria
         }
     except (KeyError, TypeError, ValueError) as exc:
         raise ValueError("Profil siswa tidak lengkap untuk perhitungan SAW.") from exc
 
-    if student_track not in TRACKS or not all(
-        isfinite(value) for value in student_values.values()
-    ):
+    if not all(isfinite(value) for value in student_values.values()):
         raise ValueError("Profil siswa tidak valid untuk perhitungan SAW.")
 
+    criteria = (
+        ("jurusan_sma", "Kesesuaian Peminatan SMA", 1),
+        *active_numeric_criteria,
+    )
+    equal_weight = 1 / len(criteria)
     rankings = []
     for major, rows in grouped.items():
         track_match = (
@@ -84,7 +107,7 @@ def rank_majors(
         )
         criterion_scores = {"jurusan_sma": track_match}
 
-        for field, _, maximum_difference in NUMERIC_CRITERIA:
+        for field, _, maximum_difference in active_numeric_criteria:
             alternative_average = sum(float(row[field]) for row in rows) / len(rows)
             difference = abs(student_values[field] - alternative_average)
             criterion_scores[field] = max(
@@ -92,7 +115,7 @@ def rank_majors(
             )
 
         total_score = sum(
-            criterion_scores[field] * EQUAL_WEIGHT for field, _, _ in CRITERIA
+            criterion_scores[field] * equal_weight for field, _, _ in criteria
         )
         rankings.append(
             {
@@ -101,7 +124,7 @@ def rank_majors(
                 "jumlah_data": len(rows),
                 "rincian_kriteria": {
                     field: round(criterion_scores[field], 2)
-                    for field, _, _ in CRITERIA
+                    for field, _, _ in criteria
                 },
             }
         )
