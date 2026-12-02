@@ -191,7 +191,7 @@ export default function Login() {
 
           <p data-auto-reveal className="landing-disclaimer mt-7 flex items-start gap-2 text-xs leading-6 text-slate-200 sm:text-sm">
             <BookOpenCheck size={18} className="mt-0.5 shrink-0 text-amber-300" />
-            Hasilnya sekadar bahan pertimbangan. Tetap cari tahu tentang jurusan dan kampus yang kamu minati.
+            Gunakan hasil sebagai pertimbangan awal dan konsultasikan pilihanmu dengan guru BK.
           </p>
         </section>
 

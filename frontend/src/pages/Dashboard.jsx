@@ -405,10 +405,6 @@ export default function Dashboard() {
           </div>
         </section>
       )}
-
-      <p className="dashboard-footnote rounded-xl px-4 py-3 text-xs leading-5">
-        Ringkasan ini menunjukkan data yang tersedia. Rekomendasi merupakan bahan pertimbangan, bukan ukuran keberhasilan atau jaminan pilihan kuliah.
-      </p>
     </div>
   );
 }

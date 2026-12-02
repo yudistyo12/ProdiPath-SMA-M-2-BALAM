@@ -264,12 +264,12 @@ export default function RekomendasiSaw() {
                   <p className="mt-5 text-sm font-semibold text-slate-600">Jurusan yang bisa kamu pertimbangkan</p>
                   <h3 className="recommendation-major mt-2 text-2xl font-black leading-tight sm:text-3xl">{result.prediksi}</h3>
                   <p className="mt-4 text-sm leading-6 text-slate-600">
-                    Hasil peringkat dihitung dengan metode SAW dari kesesuaian profilmu terhadap data rujukan.
+                    Skor dihitung dengan metode SAW berdasarkan profilmu dan data referensi.
                   </p>
                   {result.peringkat?.length > 0 && (
                     <>
                       <p className="mt-5 text-left text-xs font-semibold text-slate-500">
-                        Peringkat alternatif · skor kecocokan, bukan peluang keberhasilan
+                        Peringkat alternatif · skor kecocokan
                       </p>
                       <ol className="mt-2 space-y-2 text-left">
                         {result.peringkat.map((alternative, index) => (
@@ -291,10 +291,7 @@ export default function RekomendasiSaw() {
                     </>
                   )}
                   <p className="mt-4 text-left text-xs leading-5 text-slate-500">
-                    {result.catatan_metode}
-                  </p>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">
-                    Jawabanmu sudah tersimpan. Gunakan hasil ini sebagai bahan eksplorasi, lalu cari informasi resmi tentang mata kuliah dan kampus.
+                    Jawaban tersimpan.
                   </p>
                   <button
                     type="button"
@@ -321,12 +318,9 @@ export default function RekomendasiSaw() {
             <section className="recommendation-note rounded-2xl border p-5">
               <div className="flex items-start gap-3">
                 <Info size={20} className="mt-0.5 shrink-0 text-amber-700" />
-                <div>
-                  <h3 className="font-bold text-amber-950">Tetap cari informasi lebih lanjut</h3>
-                  <p className="mt-1 text-sm leading-6 text-amber-900/85">
-                    Hasil ini hanya gambaran awal, bukan keputusan final. Diskusikan pilihanmu dengan guru BK dan cari informasi resmi dari kampus.
-                  </p>
-                </div>
+                <p className="text-sm leading-6 text-amber-900/85">
+                  Diskusikan hasil ini dengan guru BK sebelum menentukan pilihan.
+                </p>
               </div>
             </section>
             <p className="recommendation-privacy px-1 text-xs leading-5 text-slate-500">
