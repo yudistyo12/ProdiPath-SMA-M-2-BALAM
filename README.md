@@ -47,7 +47,6 @@ nisn,nama,jurusan_sma,nilai_matematika,nilai_fisika,nilai_kimia,nilai_biologi,ni
 ```
 
 - `jurusan_sma`: `IPA`, `IPS`, atau `Bahasa`.
-- Nilai akademik: bilangan bulat 0–100.
 - Isi kolom mapel untuk peminatan pada setiap baris; kolom mapel peminatan lain dapat dikosongkan.
 - Nilai Matematika dan nilai mapel: bilangan bulat 0–100.
 - Kolom legacy `nilai_sains`, `nilai_sosial`, dan `nilai_bahasa` boleh tidak disertakan.

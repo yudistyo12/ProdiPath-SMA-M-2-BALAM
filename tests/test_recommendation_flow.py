@@ -248,6 +248,22 @@ class RecommendationFlowTests(unittest.TestCase):
         self.assertEqual(ranking["rincian_kriteria"]["jurusan_sma"], 50.0)
         self.assertEqual(ranking["jumlah_data"], 1)
 
+    def test_saw_rejects_missing_subject_reference_scores(self):
+        reference = reference_row("IPA", "Teknik Informatika")
+        reference["nilai_fisika"] = None
+
+        with self.assertRaisesRegex(ValueError, "Nilai Fisika"):
+            rank_majors(self.reference_rows()[0], [reference])
+
+    def test_saw_rejects_alternatives_without_matching_track_data(self):
+        reference_rows = [
+            reference_row("IPA", "Teknik Informatika"),
+            reference_row("IPS", "Ilmu Komunikasi"),
+        ]
+
+        with self.assertRaisesRegex(ValueError, "Ilmu Komunikasi.*IPA"):
+            rank_majors(self.reference_rows()[0], reference_rows)
+
     def test_saw_ties_alphabetically_by_program_name(self):
         base_row = self.reference_rows()[0]
         reference_rows = [
