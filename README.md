@@ -48,6 +48,7 @@ nisn,nama,jurusan_sma,nilai_matematika,nilai_sains,nilai_sosial,nilai_bahasa,min
 
 - `jurusan_sma`: `IPA`, `IPS`, atau `Bahasa`.
 - Nilai akademik: bilangan bulat 0–100.
+- Kolom tambahan opsional: `nilai_fisika`, `nilai_kimia`, `nilai_biologi`, `nilai_ekonomi`, `nilai_geografi`, `nilai_sosiologi`, `nilai_sejarah`, `nilai_bahasa_indonesia`, `nilai_bahasa_inggris`, dan `nilai_bahasa_asing`. Nilai ini disimpan saat diimpor; tahap ini belum mengubah kriteria SAW.
 - Semua empat kolom nilai akademik wajib tersedia pada CSV referensi, apa pun peminatan siswa.
 - Minat dan kemampuan analitis: bilangan bulat 1–5.
 - `rekomendasi_jurusan`: nama alternatif program studi untuk pengelompokan profil referensi SAW.
@@ -64,7 +65,7 @@ Dataset contoh saat ini berisi 25 baris untuk 17 alternatif program studi, sehin
 4. Backend saat ini tersambung ke database `metopen_db` dengan konfigurasi lokal `root` tanpa password di `backend/database.py`. Sesuaikan konfigurasi tersebut untuk lingkungan Anda.
 5. Kunci token memakai variabel lingkungan `PRODIPATH_SECRET_KEY`. Nilai bawaan hanya untuk pengembangan lokal; tetapkan kunci acak rahasia sebelum deploy, misalnya di PowerShell: `$env:PRODIPATH_SECRET_KEY = (python -c "import secrets; print(secrets.token_urlsafe(48))")`.
 
-Untuk database yang sudah ada, jalankan ulang `database/schema.sql` agar kolom nilai rapor dapat menyimpan `NULL` untuk mata pelajaran yang tidak dipakai pada peminatan siswa. Perubahan ini tidak menghapus data.
+Untuk database yang sudah ada, jalankan ulang `database/schema.sql` agar kolom nilai rapor dapat menyimpan `NULL`, lalu jalankan satu kali `database/migrations/20261202_add_subject_grade_columns.sql` untuk menambahkan nilai mapel khusus. Perubahan ini tidak menghapus data.
 
 `schema.sql` tidak menghapus tabel yang sudah ada. **Jika database berasal dari versi lama aplikasi** (tabel `questionnaire_data` masih memakai kolom `npm`, `program_studi`, atau `performa_belajar`), cadangkan database terlebih dahulu, lalu rename tabel lama agar datanya tetap tersimpan, misalnya:
 

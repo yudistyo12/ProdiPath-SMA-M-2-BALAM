@@ -14,6 +14,18 @@ SCORE_COLUMNS = [
     "nilai_sosial",
     "nilai_bahasa",
 ]
+SUBJECT_SCORE_COLUMNS = [
+    "nilai_fisika",
+    "nilai_kimia",
+    "nilai_biologi",
+    "nilai_ekonomi",
+    "nilai_geografi",
+    "nilai_sosiologi",
+    "nilai_sejarah",
+    "nilai_bahasa_indonesia",
+    "nilai_bahasa_inggris",
+    "nilai_bahasa_asing",
+]
 LIKERT_COLUMNS = [
     "minat_teknologi",
     "minat_seni",
@@ -25,6 +37,15 @@ REQUIRED_COLUMNS = [
     "nama",
     "jurusan_sma",
     *SCORE_COLUMNS,
+    *LIKERT_COLUMNS,
+    "rekomendasi_jurusan",
+]
+DATA_COLUMNS = [
+    "nisn",
+    "nama",
+    "jurusan_sma",
+    *SCORE_COLUMNS,
+    *SUBJECT_SCORE_COLUMNS,
     *LIKERT_COLUMNS,
     "rekomendasi_jurusan",
 ]
@@ -53,20 +74,19 @@ async def import_dataset(file: UploadFile = File(...)):
     if not conn:
         raise HTTPException(status_code=500, detail="Koneksi database gagal.")
 
-    query = """
+    columns = ", ".join(DATA_COLUMNS)
+    placeholders = ", ".join(["%s"] * len(DATA_COLUMNS))
+    updates = ", ".join(
+        f"{column}=VALUES({column})"
+        for column in DATA_COLUMNS
+        if column != "nisn"
+    )
+    query = f"""
         INSERT INTO questionnaire_data
-        (nisn, nama, jurusan_sma, nilai_matematika, nilai_sains, nilai_sosial,
-         nilai_bahasa, minat_teknologi, minat_seni, minat_komunikasi,
-         kemampuan_analitis, rekomendasi_jurusan, sumber_data, persetujuan_data)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'dataset', FALSE)
+        ({columns}, sumber_data, persetujuan_data)
+        VALUES ({placeholders}, 'dataset', FALSE)
         ON DUPLICATE KEY UPDATE
-        nama=VALUES(nama), jurusan_sma=VALUES(jurusan_sma),
-        nilai_matematika=VALUES(nilai_matematika), nilai_sains=VALUES(nilai_sains),
-        nilai_sosial=VALUES(nilai_sosial), nilai_bahasa=VALUES(nilai_bahasa),
-        minat_teknologi=VALUES(minat_teknologi), minat_seni=VALUES(minat_seni),
-        minat_komunikasi=VALUES(minat_komunikasi),
-        kemampuan_analitis=VALUES(kemampuan_analitis),
-        rekomendasi_jurusan=VALUES(rekomendasi_jurusan),
+        {updates},
         sumber_data='dataset',
         persetujuan_data=FALSE
     """
@@ -95,6 +115,15 @@ async def import_dataset(file: UploadFile = File(...)):
                     if not value.is_integer() or not 0 <= value <= 100:
                         raise ValueError(f"{column} harus bilangan bulat 0-100.")
                     values.append(int(value))
+                for column in SUBJECT_SCORE_COLUMNS:
+                    value = row.get(column)
+                    if pd.isna(value):
+                        values.append(None)
+                        continue
+                    value = float(value)
+                    if not value.is_integer() or not 0 <= value <= 100:
+                        raise ValueError(f"{column} harus bilangan bulat 0-100.")
+                    values.append(int(value))
                 for column in LIKERT_COLUMNS:
                     value = float(row[column])
                     if not value.is_integer() or not 1 <= value <= 5:
@@ -103,7 +132,14 @@ async def import_dataset(file: UploadFile = File(...)):
 
                 cursor.execute(
                     query,
-                    (nisn, nama, jurusan_sma, *values, recommendation),
+                    (
+                        nisn,
+                        nama,
+                        jurusan_sma,
+                        *values[: len(SCORE_COLUMNS)],
+                        *values[len(SCORE_COLUMNS):],
+                        recommendation,
+                    ),
                 )
                 success_count += 1
             except (TypeError, ValueError) as exc:
