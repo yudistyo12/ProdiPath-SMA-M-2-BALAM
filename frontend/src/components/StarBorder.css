@@ -1,0 +1,69 @@
+.star-border {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: var(--star-border-radius);
+  background: var(--star-border-surface);
+  box-shadow: inset 0 0 0 var(--star-border-thickness) var(--star-border-track);
+  color: var(--star-border-text);
+  font: inherit;
+  line-height: 1.25;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.star-border__light {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.star-border__trail,
+.star-border__head {
+  filter: drop-shadow(0 0 var(--star-border-glow) var(--star-border-color));
+  animation: star-border-orbit var(--star-border-duration) linear infinite;
+  animation-direction: var(--star-border-direction);
+}
+
+.star-border__head {
+  filter: drop-shadow(0 0 calc(var(--star-border-glow) * 1.5) var(--star-border-color));
+}
+
+.star-border__content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.star-border:focus-visible {
+  outline: 2px solid var(--star-border-color);
+  outline-offset: 3px;
+}
+
+.star-border:disabled {
+  cursor: wait;
+}
+
+@keyframes star-border-orbit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-border__trail,
+  .star-border__head {
+    animation: none;
+  }
+}

@@ -11,6 +11,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import api from '../utils/api';
+import StarBorder from '../components/StarBorder';
 
 const initialValues = {
   nisn: '',
@@ -299,9 +300,19 @@ export default function RekomendasiSaw() {
               </div>
             )}
 
-            <button
+            <StarBorder
               type="submit"
               disabled={loading}
+              color="#ffffff"
+              trailColor="#facc15"
+              duration={3.5}
+              direction="clockwise"
+              thickness={2}
+              radius={12}
+              glow={0.75}
+              backgroundColor="#047857"
+              textColor="#ffffff"
+              borderColor="rgb(255 255 255 / 28%)"
               className="recommendation-submit mt-7 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-4 font-bold text-white transition disabled:cursor-wait disabled:opacity-60"
             >
               {loading ? (
@@ -314,7 +325,7 @@ export default function RekomendasiSaw() {
                   <Sparkles size={19} /> Lihat rekomendasi
                 </>
               )}
-            </button>
+            </StarBorder>
           </form>
 
           <aside className="recommendation-aside space-y-4 xl:sticky xl:top-24">
