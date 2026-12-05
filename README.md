@@ -112,3 +112,8 @@ Administrator mengimpor CSV melalui fitur dataset. Data dengan sumber `dataset` 
 - `GET /api/dashboard/summary` — ringkasan dataset untuk dashboard.
 - `GET /api/students/`, `GET /api/students/{nisn}`, `DELETE /api/students/{nisn}` — pengelolaan data siswa.
 - `POST /api/dataset/import` — impor data CSV.
+## Pengelolaan Repository
+
+Project ProdiPath dikelola menggunakan Git dan GitHub
+untuk mencatat perubahan serta memudahkan kolaborasi
+antaranggota kelompok.
