@@ -245,6 +245,15 @@
     background-position: 55% center;
   }
 
+  .recommendation-intro {
+    padding: 1.25rem;
+  }
+
+  .recommendation-page {
+    background-attachment: scroll;
+    background-position: center, center, 55% center;
+  }
+
   .landing-overlay {
     background:
       linear-gradient(180deg, rgb(3 19 22 / 75%), rgb(3 19 22 / 85%)),
@@ -274,9 +283,25 @@
 }
 
 .recommendation-page {
-  background:
-    radial-gradient(ellipse at 8% 0%, rgb(16 185 129 / 7%), transparent 36rem),
-    #f5f8f7;
+  background-color: #f5f8f7;
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(16 185 129 / 8%), transparent 36rem),
+    linear-gradient(110deg, rgb(240 249 244 / 78%), rgb(245 248 247 / 72%)),
+    url('/landing-background.jpe');
+  background-position: center, center, center 48%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.recommendation-intro {
+  padding: 1.5rem;
+  border: 1px solid rgb(255 255 255 / 94%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 18px 48px rgb(15 23 42 / 12%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .recommendation-header {
