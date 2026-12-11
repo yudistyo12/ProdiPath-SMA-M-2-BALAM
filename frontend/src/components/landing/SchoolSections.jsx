@@ -332,39 +332,75 @@ export default function SchoolSections({ onNavigate }) {
 
       {/* Footer */}
       <footer className="school-footer">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-12 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-12">
-          <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white p-1">
-              <img src="/sma-m2-logo.png" alt="Logo SMA Muhammadiyah 2 Bandar Lampung" className="h-full w-full object-contain" />
-            </span>
-            <span>
-              <span className="block text-lg font-extrabold text-white">ProdiPath</span>
-              <span className="block text-xs text-slate-400">{schoolProfile.name}</span>
-            </span>
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr] lg:gap-16 lg:px-12">
+          <div className="max-w-md">
+            <div className="flex items-center gap-3">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1">
+                <img src="/sma-m2-logo.png" alt="Logo SMA Muhammadiyah 2 Bandar Lampung" className="h-full w-full object-contain" />
+              </span>
+              <span>
+                <span className="block text-lg font-extrabold text-white">ProdiPath</span>
+                <span className="block text-xs text-slate-400">{schoolProfile.name}</span>
+              </span>
+            </div>
+            <p className="mt-5 text-sm leading-6 text-slate-300">
+              Kenali minat dan potensimu untuk menjelajahi pilihan program studi. Gunakan hasil rekomendasi sebagai bahan
+              pertimbangan awal dalam merencanakan masa depan.
+            </p>
           </div>
 
-          <nav aria-label="Navigasi bagian bawah" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-300">
-            {LANDING_SECTIONS.map((section) => (
-              <button
-                key={section.id}
-                type="button"
-                onClick={() => onNavigate?.(section.id)}
-                className="transition hover:text-emerald-300"
+          <div>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">Jelajahi</h2>
+            <nav aria-label="Navigasi bagian bawah" className="mt-4 flex flex-col items-start gap-3 text-sm font-semibold text-slate-300">
+              {LANDING_SECTIONS.map((section) => (
+                <button
+                  key={section.id}
+                  type="button"
+                  onClick={() => onNavigate?.(section.id)}
+                  className="transition hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+                >
+                  {section.label}
+                </button>
+              ))}
+              <Link
+                to="/prediksi"
+                className="transition hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
               >
-                {section.label}
-              </button>
-            ))}
-            <Link to="/prediksi" className="transition hover:text-emerald-300">
-              Rekomendasi
-            </Link>
-          </nav>
+                Coba rekomendasi
+              </Link>
+            </nav>
+          </div>
 
-          <button type="button" onClick={() => onNavigate?.('top')} className="school-back-to-top" aria-label="Kembali ke atas">
-            <ArrowUp size={18} />
-          </button>
+          <div>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">Hubungi sekolah</h2>
+            <div className="mt-4 flex flex-col gap-4 text-sm leading-6 text-slate-300">
+              <a
+                href={mapsLinkUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-start gap-3 transition hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+              >
+                <MapPin size={18} className="mt-1 shrink-0 text-emerald-300" />
+                <span>{contact.address}</span>
+              </a>
+              <a
+                href={`mailto:${contact.email}`}
+                className="flex items-center gap-3 transition hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+              >
+                <Mail size={18} className="shrink-0 text-emerald-300" />
+                <span>{contact.email}</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <div className="border-t border-white/10 px-6 py-5 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} ProdiPath · Eksplorasi jurusan untuk siswa {schoolProfile.name}
+        <div className="border-t border-white/10 px-6 py-5 sm:px-10 lg:px-12">
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} ProdiPath · {schoolProfile.name}</p>
+            <button type="button" onClick={() => onNavigate?.('top')} className="school-back-to-top gap-2 self-start px-4 sm:self-auto">
+              <ArrowUp size={16} />
+              <span>Kembali ke atas</span>
+            </button>
+          </div>
         </div>
       </footer>
     </div>
