@@ -1,0 +1,52 @@
+﻿nisn,nama,jurusan_sma,nilai_matematika,nilai_sains,nilai_sosial,nilai_bahasa,nilai_fisika,nilai_kimia,nilai_biologi,nilai_ekonomi,nilai_geografi,nilai_sosiologi,nilai_sejarah,nilai_bahasa_indonesia,nilai_bahasa_inggris,nilai_bahasa_asing,minat_teknologi,minat_seni,minat_komunikasi,kemampuan_analitis,rekomendasi_jurusan
+9900000001,SIMULASI IPA 01,IPA,60,65,,,60,65,70,,,,,,,,1,2,3,4,Akuntansi
+9900000002,SIMULASI IPS 01,IPS,67,,72,,,,,68,73,78,70,,,,4,5,1,2,Akuntansi
+9900000003,SIMULASI Bahasa 01,Bahasa,74,,,81,,,,,,,,76,81,86,2,3,4,5,Akuntansi
+9900000004,SIMULASI IPA 02,IPA,74,75,,,74,79,71,,,,,,,,3,4,5,1,Hubungan Internasional
+9900000005,SIMULASI IPS 02,IPS,81,,83,,,,,82,87,79,84,,,,1,2,3,4,Hubungan Internasional
+9900000006,SIMULASI Bahasa 02,Bahasa,63,,,66,,,,,,,,65,70,62,4,5,1,2,Hubungan Internasional
+9900000007,SIMULASI IPA 03,IPA,88,89,,,88,93,85,,,,,,,,5,1,2,3,Ilmu Hukum
+9900000008,SIMULASI IPS 03,IPS,70,,72,,,,,71,76,68,73,,,,3,4,5,1,Ilmu Hukum
+9900000009,SIMULASI Bahasa 03,Bahasa,77,,,75,,,,,,,,79,71,76,1,2,3,4,Ilmu Hukum
+9900000010,SIMULASI IPA 04,IPA,77,73,,,77,69,74,,,,,,,,2,3,4,5,Ilmu Komputer
+9900000011,SIMULASI IPS 04,IPS,84,,83,,,,,85,77,82,87,,,,5,1,2,3,Ilmu Komputer
+9900000012,SIMULASI Bahasa 04,Bahasa,91,,,89,,,,,,,,93,85,90,3,4,5,1,Ilmu Komputer
+9900000013,SIMULASI IPA 05,IPA,91,87,,,91,83,88,,,,,,,,4,5,1,2,Ilmu Komunikasi
+9900000014,SIMULASI IPS 05,IPS,73,,65,,,,,61,66,71,63,,,,2,3,4,5,Ilmu Komunikasi
+9900000015,SIMULASI Bahasa 05,Bahasa,80,,,74,,,,,,,,69,74,79,5,1,2,3,Ilmu Komunikasi
+9900000016,SIMULASI IPA 06,IPA,65,72,,,67,72,77,,,,,,,,1,2,3,4,Kedokteran
+9900000017,SIMULASI IPS 06,IPS,72,,76,,,,,75,80,72,77,,,,4,5,1,2,Kedokteran
+9900000018,SIMULASI Bahasa 06,Bahasa,79,,,84,,,,,,,,83,88,80,2,3,4,5,Kedokteran
+9900000019,SIMULASI IPA 07,IPA,79,82,,,81,86,78,,,,,,,,3,4,5,1,Kedokteran Gigi
+9900000020,SIMULASI IPS 07,IPS,86,,90,,,,,89,94,86,91,,,,1,2,3,4,Kedokteran Gigi
+9900000021,SIMULASI Bahasa 07,Bahasa,68,,,73,,,,,,,,72,77,69,4,5,1,2,Kedokteran Gigi
+9900000022,SIMULASI IPA 08,IPA,68,66,,,70,62,67,,,,,,,,5,1,2,3,Manajemen
+9900000023,SIMULASI IPS 08,IPS,75,,76,,,,,78,70,75,80,,,,3,4,5,1,Manajemen
+9900000024,SIMULASI Bahasa 08,Bahasa,82,,,82,,,,,,,,86,78,83,1,2,3,4,Manajemen
+9900000025,SIMULASI IPA 09,IPA,82,80,,,84,76,81,,,,,,,,2,3,4,5,Manajemen Bisnis
+9900000026,SIMULASI IPS 09,IPS,89,,86,,,,,92,84,89,81,,,,5,1,2,3,Manajemen Bisnis
+9900000027,SIMULASI Bahasa 09,Bahasa,71,,,67,,,,,,,,62,67,72,3,4,5,1,Manajemen Bisnis
+9900000028,SIMULASI IPA 10,IPA,96,90,,,85,90,95,,,,,,,,4,5,1,2,Pendidikan Bahasa
+9900000029,SIMULASI IPS 10,IPS,78,,72,,,,,68,73,78,70,,,,2,3,4,5,Pendidikan Bahasa
+9900000030,SIMULASI Bahasa 10,Bahasa,85,,,77,,,,,,,,76,81,73,5,1,2,3,Pendidikan Bahasa
+9900000031,SIMULASI IPA 11,IPA,70,75,,,74,79,71,,,,,,,,1,2,3,4,Sastra Inggris
+9900000032,SIMULASI IPS 11,IPS,77,,83,,,,,82,87,79,84,,,,4,5,1,2,Sastra Inggris
+9900000033,SIMULASI Bahasa 11,Bahasa,84,,,91,,,,,,,,90,95,87,2,3,4,5,Sastra Inggris
+9900000034,SIMULASI IPA 12,IPA,84,89,,,88,93,85,,,,,,,,3,4,5,1,Sistem Informasi
+9900000035,SIMULASI IPS 12,IPS,66,,69,,,,,71,63,68,73,,,,1,2,3,4,Sistem Informasi
+9900000036,SIMULASI Bahasa 12,Bahasa,73,,,75,,,,,,,,79,71,76,4,5,1,2,Sistem Informasi
+9900000037,SIMULASI IPA 13,IPA,73,73,,,77,69,74,,,,,,,,5,1,2,3,Teknik Elektro
+9900000038,SIMULASI IPS 13,IPS,80,,80,,,,,85,77,82,74,,,,3,4,5,1,Teknik Elektro
+9900000039,SIMULASI Bahasa 13,Bahasa,87,,,89,,,,,,,,93,85,90,1,2,3,4,Teknik Elektro
+9900000040,SIMULASI IPA 14,IPA,87,83,,,78,83,88,,,,,,,,2,3,4,5,Teknik Informatika
+9900000041,SIMULASI IPS 14,IPS,69,,65,,,,,61,66,71,63,,,,5,1,2,3,Teknik Informatika
+9900000042,SIMULASI Bahasa 14,Bahasa,76,,,74,,,,,,,,69,74,79,3,4,5,1,Teknik Informatika
+9900000043,SIMULASI IPA 15,IPA,76,68,,,67,72,64,,,,,,,,4,5,1,2,Teknik Komputer
+9900000044,SIMULASI IPS 15,IPS,83,,76,,,,,75,80,72,77,,,,2,3,4,5,Teknik Komputer
+9900000045,SIMULASI Bahasa 15,Bahasa,90,,,84,,,,,,,,83,88,80,5,1,2,3,Teknik Komputer
+9900000046,SIMULASI IPA 16,IPA,75,82,,,81,86,78,,,,,,,,1,2,3,4,Teknik Mesin
+9900000047,SIMULASI IPS 16,IPS,82,,90,,,,,89,94,86,91,,,,4,5,1,2,Teknik Mesin
+9900000048,SIMULASI Bahasa 16,Bahasa,64,,,68,,,,,,,,72,64,69,2,3,4,5,Teknik Mesin
+9900000049,SIMULASI IPA 17,IPA,64,66,,,70,62,67,,,,,,,,3,4,5,1,Teknik Sipil
+9900000050,SIMULASI IPS 17,IPS,71,,76,,,,,78,70,75,80,,,,1,2,3,4,Teknik Sipil
+9900000051,SIMULASI Bahasa 17,Bahasa,78,,,82,,,,,,,,86,78,83,4,5,1,2,Teknik Sipil
