@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowRight, BookOpenCheck, ChevronDown, Menu, Sparkles, X } from 'lucide-react';
+import { AlertCircle, ArrowRight, BookOpenCheck, ChevronDown, Eye, EyeOff, Menu, Sparkles, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
@@ -19,6 +19,7 @@ export default function Login() {
   const smootherRef = useRef(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [navVisible, setNavVisible] = useState(false);
@@ -439,7 +440,7 @@ export default function Login() {
                 className="landing-nav relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8 sm:py-5"
               >
                 <Link to="/" className="flex items-center gap-3" aria-label="ProdiPath beranda">
-                  <span className="landing-brand-mark flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 shadow-lg shadow-blue-950/20">
+                  <span className="landing-brand-mark flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 shadow-lg shadow-emerald-950/25">
                     <img src="/sma-m2-logo.png" alt="Logo SMA Muhammadiyah 2 Bandar Lampung" className="h-full w-full object-contain" />
                   </span>
                   <span>
@@ -546,16 +547,26 @@ export default function Login() {
                       <label htmlFor="password" className="mb-2 block text-sm font-semibold text-slate-700">
                         Password
                       </label>
-                      <input
-                        id="password"
-                        type="password"
-                        autoComplete="current-password"
-                        required
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                        className="landing-input w-full rounded-xl border px-4 py-3.5 outline-none transition"
-                        placeholder="Masukkan password"
-                      />
+                      <div className="relative">
+                        <input
+                          id="password"
+                          type={showPassword ? 'text' : 'password'}
+                          autoComplete="current-password"
+                          required
+                          value={password}
+                          onChange={(event) => setPassword(event.target.value)}
+                          className="landing-input w-full rounded-xl border py-3.5 pl-4 pr-12 outline-none transition"
+                          placeholder="Masukkan password"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                        >
+                          {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        </button>
+                      </div>
                     </div>
                     <button
                       type="submit"
@@ -569,8 +580,8 @@ export default function Login() {
 
                   <div className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-600">
                     Ingin mencoba sebagai siswa?{' '}
-                    <Link to="/prediksi" className="font-bold text-blue-700 hover:text-blue-900">
-                      Isi profil di sini
+                    <Link to="/prediksi" className="inline-flex items-center gap-1 font-bold text-emerald-700 transition hover:text-emerald-900">
+                      Isi profil di sini <ArrowRight size={14} />
                     </Link>
                   </div>
                 </section>
