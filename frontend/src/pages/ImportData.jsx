@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle, CheckCircle2, Download, FileSpreadsheet, UploadCloud } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Database, Download, FileSpreadsheet, Info, UploadCloud, X } from 'lucide-react';
 import api from '../utils/api';
 
 const templateHeader = [
@@ -26,12 +26,12 @@ const templateHeader = [
 
 export default function ImportData() {
   const [file, setFile] = useState(null);
+  const [dragging, setDragging] = useState(false);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
 
-  const handleFileChange = (event) => {
-    const selectedFile = event.target.files?.[0];
+  const selectFile = (selectedFile) => {
     setResult(null);
     if (selectedFile && selectedFile.name.toLowerCase().endsWith('.csv')) {
       setFile(selectedFile);
@@ -40,6 +40,23 @@ export default function ImportData() {
       setFile(null);
       setError('Pilih file dengan ekstensi .csv.');
     }
+  };
+
+  const handleFileChange = (event) => {
+    selectFile(event.target.files?.[0]);
+  };
+
+  const handleDrop = (event) => {
+    event.preventDefault();
+    setDragging(false);
+    selectFile(event.dataTransfer.files?.[0]);
+  };
+
+  const clearSelectedFile = () => {
+    setFile(null);
+    setError('');
+    const input = document.getElementById('file-upload');
+    if (input) input.value = '';
   };
 
   const handleUpload = async () => {
@@ -78,15 +95,20 @@ export default function ImportData() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <section>
-        <p className="text-sm font-semibold text-blue-700">Data referensi SPK dan analisis</p>
-        <h2 className="mt-1 text-2xl font-black text-slate-900">Dataset siswa kelas XII</h2>
+      <section className="dashboard-card rounded-3xl p-5 sm:p-7">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Data referensi SPK dan analisis</p>
+        <h2 className="mt-1.5 flex items-center gap-3 text-2xl font-black tracking-tight text-slate-900">
+          <span className="dashboard-panel-icon flex h-10 w-10 items-center justify-center rounded-xl">
+            <Database size={20} />
+          </span>
+          Dataset siswa kelas XII
+        </h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
           Isi nilai rapor sesuai peminatan, minat, dan label rekomendasi. Kolom mapel untuk peminatan lain boleh kosong. NISN yang sama akan diperbarui.
         </p>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+      <section className="dashboard-card rounded-3xl p-5 sm:p-8">
         <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h3 className="font-bold text-slate-900">Unggah file CSV</h3>
@@ -95,32 +117,62 @@ export default function ImportData() {
           <button
             type="button"
             onClick={downloadTemplate}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-100"
           >
             <Download size={17} /> Unduh template
           </button>
         </div>
 
-        <label
-          htmlFor="file-upload"
-          className="flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 px-5 py-8 text-center transition hover:border-blue-400 hover:bg-blue-50/40"
-        >
-          <input id="file-upload" type="file" accept=".csv,text/csv" className="sr-only" onChange={handleFileChange} />
-          <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
-            {file ? <FileSpreadsheet size={27} /> : <UploadCloud size={28} />}
-          </span>
-          {file ? (
-            <>
-              <span className="font-bold text-slate-800">{file.name}</span>
-              <span className="mt-1 text-sm text-slate-500">{(file.size / 1024).toFixed(1)} KB · Klik untuk mengganti file</span>
-            </>
-          ) : (
-            <>
-              <span className="font-bold text-slate-800">Klik untuk memilih file CSV</span>
-              <span className="mt-1 text-sm text-slate-500">Format data siswa dan label rekomendasi</span>
-            </>
+        <div className="relative">
+          <label
+            htmlFor="file-upload"
+            onDragOver={(event) => {
+              event.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={handleDrop}
+            className={`flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-8 text-center transition ${
+              dragging
+                ? 'border-emerald-500 bg-emerald-50/80 shadow-inner'
+                : file
+                  ? 'border-emerald-400 bg-emerald-50/40'
+                  : 'border-slate-300 bg-slate-50/70 hover:border-emerald-400 hover:bg-emerald-50/35'
+            }`}
+          >
+            <input id="file-upload" type="file" accept=".csv,text/csv" className="sr-only" onChange={handleFileChange} />
+            <span
+              className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl transition ${
+                file || dragging ? 'bg-emerald-700 text-white shadow-md shadow-emerald-900/15' : 'bg-emerald-100 text-emerald-700'
+              }`}
+            >
+              {file ? <FileSpreadsheet size={27} /> : <UploadCloud size={28} />}
+            </span>
+            {file ? (
+              <>
+                <span className="font-bold text-slate-800">{file.name}</span>
+                <span className="mt-1 text-sm text-slate-500">{(file.size / 1024).toFixed(1)} KB · Klik atau lepas file baru untuk mengganti</span>
+              </>
+            ) : (
+              <>
+                <span className="font-bold text-slate-800">
+                  {dragging ? 'Lepaskan file CSV di sini' : 'Klik atau seret file CSV ke sini'}
+                </span>
+                <span className="mt-1 text-sm text-slate-500">Format data siswa dan label rekomendasi (.csv)</span>
+              </>
+            )}
+          </label>
+          {file && (
+            <button
+              type="button"
+              onClick={clearSelectedFile}
+              aria-label="Batalkan file terpilih"
+              className="absolute right-3 top-3 rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 shadow-sm transition hover:bg-red-50 hover:text-red-600"
+            >
+              <X size={16} />
+            </button>
           )}
-        </label>
+        </div>
 
         {error && (
           <div role="alert" className="mt-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
@@ -145,22 +197,27 @@ export default function ImportData() {
           type="button"
           onClick={handleUpload}
           disabled={!file || loading}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="landing-submit mt-6 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-bold text-white transition disabled:cursor-not-allowed disabled:bg-slate-300 disabled:bg-none disabled:shadow-none"
         >
           {loading ? 'Mengimpor data...' : 'Unggah dan simpan dataset'}
         </button>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h3 className="text-sm font-bold text-slate-800">Ketentuan kolom</h3>
-        <ul className="mt-3 grid gap-x-8 gap-y-2 text-sm leading-6 text-slate-600 sm:grid-cols-2">
-          <li><code className="text-slate-800">nisn, nama</code> harus terisi.</li>
-          <li><code className="text-slate-800">jurusan_sma</code>: IPA, IPS, atau Bahasa.</li>
+      <section className="dashboard-card rounded-2xl p-5 sm:p-6">
+        <div className="flex items-center gap-2.5">
+          <span className="dashboard-panel-icon flex h-8 w-8 items-center justify-center rounded-lg">
+            <Info size={16} />
+          </span>
+          <h3 className="text-sm font-bold text-slate-800">Ketentuan kolom</h3>
+        </div>
+        <ul className="mt-4 grid gap-x-8 gap-y-2.5 text-sm leading-6 text-slate-600 sm:grid-cols-2">
+          <li><code className="rounded bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-800">nisn, nama</code> harus terisi.</li>
+          <li><code className="rounded bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-800">jurusan_sma</code>: IPA, IPS, atau Bahasa.</li>
           <li>Nilai akademik: bilangan bulat 0–100.</li>
           <li>Isi mapel sesuai peminatan: IPA, IPS, atau Bahasa.</li>
           <li>Kolom mapel untuk peminatan lain boleh kosong.</li>
           <li>Minat dan kemampuan analitis: bilangan bulat 1–5.</li>
-          <li><code className="text-slate-800">rekomendasi_jurusan</code> adalah label contoh/hasil rujukan.</li>
+          <li className="sm:col-span-2"><code className="rounded bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-800">rekomendasi_jurusan</code> adalah label contoh/hasil rujukan.</li>
         </ul>
       </section>
     </div>
