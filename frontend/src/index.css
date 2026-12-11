@@ -1005,7 +1005,7 @@
   overflow: hidden;
   border-top: 3px solid #d6a821;
   background: linear-gradient(100deg, #053b30, #075a45 50%, #064e3b);
-  padding: 1.1rem 0;
+  padding: 0.9rem 0;
 }
 
 .school-marquee-track {
@@ -1028,10 +1028,10 @@
 .school-marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 2.5rem;
-  padding-right: 2.5rem;
+  gap: 2rem;
+  padding-right: 2rem;
   color: #ecfdf5;
-  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
