@@ -5,8 +5,13 @@ import {
   ArrowLeft,
   BookOpen,
   BrainCircuit,
+  Check,
   CheckCircle2,
+  FlaskConical,
+  Globe2,
+  GraduationCap,
   Info,
+  Languages,
   Sparkles,
   UserRound,
 } from 'lucide-react';
@@ -64,6 +69,26 @@ const subjectFieldsByTrack = {
   IPS: ['nilai_ekonomi', 'nilai_geografi', 'nilai_sosiologi', 'nilai_sejarah'],
   Bahasa: ['nilai_bahasa_indonesia', 'nilai_bahasa_inggris', 'nilai_bahasa_asing'],
 };
+const trackOptions = [
+  {
+    id: 'IPA',
+    label: 'Peminatan IPA',
+    subjects: 'Matematika, Fisika, Kimia, Biologi',
+    icon: FlaskConical,
+  },
+  {
+    id: 'IPS',
+    label: 'Peminatan IPS',
+    subjects: 'Matematika, Ekonomi, Geografi, Sosiologi, Sejarah',
+    icon: Globe2,
+  },
+  {
+    id: 'Bahasa',
+    label: 'Peminatan Bahasa',
+    subjects: 'Matematika, B. Indonesia, B. Inggris, B. Asing',
+    icon: Languages,
+  },
+];
 const allGradeFields = indicators.filter((item) => item.score).map((item) => item.name);
 const criterionLabels = {
   jurusan_sma: 'Kesesuaian peminatan SMA',
@@ -92,6 +117,12 @@ export default function RekomendasiSaw() {
   const activeGradeFields = [
     'nilai_matematika',
     ...subjectFieldsByTrack[formData.jurusan_sma],
+  ];
+  const isIdentityReady = formData.nama.trim().length > 0 && /^[0-9]{10}$/.test(formData.nisn);
+  const progressSteps = [
+    { number: '1', label: 'Data diri', done: isIdentityReady, active: !isIdentityReady },
+    { number: '2', label: 'Nilai rapor', done: isIdentityReady && Boolean(formData.jurusan_sma), active: isIdentityReady && !formData.persetujuan_data },
+    { number: '3', label: 'Minat & hasil', done: Boolean(result), active: formData.persetujuan_data && !result },
   ];
 
   const handleChange = (event) => {
@@ -169,14 +200,25 @@ export default function RekomendasiSaw() {
             Isi data diri, nilai, dan minatmu. Hasilnya bisa menjadi bahan awal untuk mencari tahu jurusan kuliah.
           </p>
           <div className="recommendation-steps mt-6 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3" aria-label="Langkah pengisian">
-            {[
-              ['1', 'Data diri'],
-              ['2', 'Nilai rapor'],
-              ['3', 'Minat'],
-            ].map(([number, label]) => (
-              <div key={number} className="flex items-center gap-2.5 text-sm font-semibold text-slate-600">
-                <span className="recommendation-step-number flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold">{number}</span>
-                {label}
+            {progressSteps.map((step) => (
+              <div
+                key={step.number}
+                className={`flex items-center gap-2 text-xs font-semibold sm:gap-2.5 sm:text-sm ${
+                  step.done ? 'text-emerald-800' : step.active ? 'text-slate-800' : 'text-slate-500'
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold transition ${
+                    step.done
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
+                      : step.active
+                        ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                        : 'recommendation-step-number'
+                  }`}
+                >
+                  {step.done ? <Check size={14} /> : step.number}
+                </span>
+                <span className="truncate">{step.label}</span>
               </div>
             ))}
           </div>
@@ -234,18 +276,59 @@ export default function RekomendasiSaw() {
             </section>
 
             <div className="mb-9">
-              <label htmlFor="jurusan_sma" className="mb-2 block text-sm font-bold text-slate-800">Peminatan di SMA</label>
-              <select
-                id="jurusan_sma"
-                name="jurusan_sma"
-                value={formData.jurusan_sma}
-                onChange={handleChange}
-                className="recommendation-input w-full rounded-xl border bg-white px-4 py-3 text-slate-800 outline-none transition"
-              >
-                <option value="IPA">IPA</option>
-                <option value="IPS">IPS</option>
-                <option value="Bahasa">Bahasa</option>
-              </select>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-2 text-sm font-bold text-slate-800">
+                  <GraduationCap size={18} className="text-emerald-700" /> Peminatan di SMA
+                </span>
+                <span className="text-xs text-slate-500">Pilih sesuai jurusan sekolahmu</span>
+              </div>
+              <div role="radiogroup" aria-label="Peminatan di SMA" className="grid gap-3 sm:grid-cols-3">
+                {trackOptions.map((track) => {
+                  const Icon = track.icon;
+                  const isSelected = formData.jurusan_sma === track.id;
+                  return (
+                    <label
+                      key={track.id}
+                      className={`group relative flex cursor-pointer flex-col rounded-2xl border p-4 transition ${
+                        isSelected
+                          ? 'border-emerald-600 bg-emerald-50/75 shadow-sm ring-2 ring-emerald-500/20'
+                          : 'border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/25'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="jurusan_sma"
+                        value={track.id}
+                        checked={isSelected}
+                        onChange={handleChange}
+                        className="sr-only"
+                      />
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`flex h-9 w-9 items-center justify-center rounded-xl transition ${
+                            isSelected
+                              ? 'bg-emerald-700 text-white'
+                              : 'bg-slate-100 text-slate-600 group-hover:bg-emerald-100 group-hover:text-emerald-700'
+                          }`}
+                        >
+                          <Icon size={18} />
+                        </span>
+                        <span
+                          className={`flex h-5 w-5 items-center justify-center rounded-full border transition ${
+                            isSelected
+                              ? 'border-emerald-600 bg-emerald-600 text-white'
+                              : 'border-slate-300 bg-white'
+                          }`}
+                        >
+                          {isSelected && <Check size={12} />}
+                        </span>
+                      </div>
+                      <span className="mt-3 text-sm font-bold text-slate-900">{track.label}</span>
+                      <span className="mt-1 text-xs leading-5 text-slate-500">{track.subjects}</span>
+                    </label>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="recommendation-heading mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -347,22 +430,42 @@ export default function RekomendasiSaw() {
                       <p className="mt-5 text-left text-xs font-semibold text-slate-500">
                         Peringkat alternatif · skor kecocokan
                       </p>
-                      <ol className="mt-2 space-y-2 text-left">
+                      <ol className="mt-2 space-y-2.5 text-left">
                         {result.peringkat.map((alternative, index) => (
-                          <li key={alternative.program_studi} className="rounded-xl border border-slate-200 bg-white/80 p-3">
+                          <li
+                            key={alternative.program_studi}
+                            className={`rounded-xl border p-3.5 transition ${
+                              index === 0
+                                ? 'border-emerald-300 bg-emerald-50/70 shadow-sm'
+                                : 'border-slate-200 bg-white/85'
+                            }`}
+                          >
                             <div className="flex items-start justify-between gap-3">
-                              <span className="text-sm font-bold text-slate-800">
-                                {index + 1}. {alternative.program_studi}
-                              </span>
-                              <span className="shrink-0 text-sm font-extrabold text-blue-700">
+                              <div className="min-w-0">
+                                <span className="text-sm font-bold text-slate-800">
+                                  {index + 1}. {alternative.program_studi}
+                                </span>
+                                {index === 0 && (
+                                  <span className="ml-2 inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800">
+                                    Teratas
+                                  </span>
+                                )}
+                              </div>
+                              <span className="shrink-0 text-sm font-extrabold text-emerald-700">
                                 {alternative.skor.toFixed(2)}%
                               </span>
                             </div>
-                            <p className="mt-1 text-xs text-slate-500">
+                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-emerald-100">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-emerald-700 to-emerald-500 transition-all duration-500"
+                                style={{ width: `${Math.min(100, Math.max(0, alternative.skor))}%` }}
+                              />
+                            </div>
+                            <p className="mt-1.5 text-xs text-slate-500">
                               Berdasarkan {alternative.jumlah_data} data rujukan
                             </p>
-                            <details className="mt-3 border-t border-slate-100 pt-2">
-                              <summary className="cursor-pointer text-xs font-bold text-blue-700">
+                            <details className="mt-3 border-t border-slate-200/70 pt-2">
+                              <summary className="cursor-pointer text-xs font-bold text-emerald-700 hover:text-emerald-900">
                                 Lihat rincian skor SAW
                               </summary>
                               <div className="mt-3">
@@ -436,21 +539,27 @@ export default function RekomendasiSaw() {
 }
 
 function SliderField({ item, value, onChange }) {
+  const min = item.score ? 0 : 1;
+  const progress = Math.round(((Number(value) - min) / (item.max - min)) * 100);
+
   return (
-    <div>
-      <label htmlFor={item.name} className="mb-2 flex items-center justify-between gap-3 text-sm font-semibold text-slate-700">
+    <div className="rounded-2xl border border-slate-200/75 bg-slate-50/55 p-3.5 transition hover:border-emerald-200 hover:bg-white">
+      <label htmlFor={item.name} className="mb-2.5 flex items-center justify-between gap-3 text-sm font-semibold text-slate-700">
         <span>{item.label}</span>
-        <span className="min-w-10 rounded-md bg-blue-50 px-2 py-1 text-center font-bold text-blue-700">{value}</span>
+        <span className="min-w-11 rounded-lg border border-emerald-200/80 bg-emerald-50 px-2.5 py-1 text-center text-xs font-extrabold tabular-nums text-emerald-800">
+          {item.score ? value : `${value} / 5`}
+        </span>
       </label>
       <input
         id={item.name}
         name={item.name}
         type="range"
-        min={item.score ? 0 : 1}
+        min={min}
         max={item.max}
         step="1"
         value={value}
         onChange={onChange}
+        style={{ '--range-progress': `${progress}%` }}
         className="recommendation-range h-2 w-full cursor-pointer"
       />
       <div className="mt-2 flex justify-between text-[11px] font-medium text-slate-500">
