@@ -80,33 +80,34 @@ export default function SchoolSections({ onNavigate }) {
 
       {/* Profil sekolah */}
       <section id="profil" className="school-section school-about">
-        <div aria-hidden="true" className="school-about-ornament" data-speed="0.85" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 sm:px-10 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:px-12">
+        <div aria-hidden="true" className="school-about-ornament" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:gap-14 sm:px-10 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:px-12">
           <div className="relative">
             <div data-image-reveal className="school-about-media">
-              <div className="school-about-media-inner" data-speed="auto">
+              <div className="school-about-media-inner">
                 <img
                   src="/landing-background.jpe"
                   alt="Gedung SMA Muhammadiyah 2 Bandar Lampung"
                   className="h-full w-full object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
 
-            <div data-speed="1.08" className="school-floating-card school-floating-card--accreditation">
+            <div className="school-floating-card school-floating-card--accreditation">
               <span className="school-floating-icon">
-                <Award size={22} />
+                <Award size={20} />
               </span>
               <span>
-                <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">Akreditasi</span>
-                <span className="block text-2xl font-black text-emerald-800">A</span>
+                <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 sm:text-[11px]">Akreditasi</span>
+                <span className="block text-xl font-black text-emerald-800 sm:text-2xl">A</span>
               </span>
             </div>
 
-            <div data-speed="0.94" className="school-floating-card school-floating-card--logo">
-              <img src="/sma-m2-logo.png" alt="" className="h-11 w-11 object-contain" />
-              <span className="text-sm font-bold leading-5 text-slate-800">
+            <div className="school-floating-card school-floating-card--logo">
+              <img src="/sma-m2-logo.png" alt="" className="h-9 w-9 object-contain sm:h-11 sm:w-11" decoding="async" />
+              <span className="text-xs font-bold leading-4 text-slate-800 sm:text-sm sm:leading-5">
                 Persyarikatan
                 <span className="block text-emerald-700">Muhammadiyah</span>
               </span>
@@ -126,7 +127,7 @@ export default function SchoolSections({ onNavigate }) {
               <footer className="mt-2 text-sm font-semibold text-emerald-700">Moto {schoolProfile.shortName}</footer>
             </blockquote>
 
-            <dl data-reveal-stagger className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
+            <dl data-reveal-stagger className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
               {schoolProfile.facts.map((fact, index) => {
                 const Icon = FACT_ICONS[index % FACT_ICONS.length];
                 return (
@@ -145,7 +146,7 @@ export default function SchoolSections({ onNavigate }) {
           </div>
         </div>
 
-        <div data-reveal-stagger className="relative mx-auto mt-20 grid max-w-7xl grid-cols-2 gap-4 px-6 sm:px-10 lg:grid-cols-4 lg:px-12">
+        <div data-reveal-stagger className="relative mx-auto mt-14 grid max-w-7xl grid-cols-2 gap-3 px-5 sm:mt-20 sm:gap-4 sm:px-10 lg:grid-cols-4 lg:px-12">
           {[
             { value: 3, suffix: '', label: 'Peminatan SMA', note: 'IPA, IPS, dan Bahasa' },
             { value: 8, suffix: '', label: 'Butir misi sekolah', note: 'Arah pembinaan siswa' },
@@ -153,7 +154,7 @@ export default function SchoolSections({ onNavigate }) {
             { value: 11, suffix: '', label: 'Mapel rapor', note: 'Dipakai di ProdiPath' },
           ].map((stat) => (
             <div key={stat.label} className="school-stat">
-              <p className="text-4xl font-black tracking-tight text-emerald-800 sm:text-5xl">
+              <p className="text-3xl font-black tracking-tight text-emerald-800 sm:text-4xl lg:text-5xl">
                 <span data-count={stat.value}>{stat.value}</span>
                 <span className="text-2xl sm:text-3xl">{stat.suffix}</span>
               </p>
@@ -166,8 +167,8 @@ export default function SchoolSections({ onNavigate }) {
 
       {/* Visi dan misi */}
       <section id="visi-misi" className="school-section school-vision">
-        <div aria-hidden="true" className="school-vision-glow school-vision-glow--one" data-speed="0.8" />
-        <div aria-hidden="true" className="school-vision-glow school-vision-glow--two" data-speed="1.15" />
+        <div aria-hidden="true" className="school-vision-glow school-vision-glow--one" />
+        <div aria-hidden="true" className="school-vision-glow school-vision-glow--two" />
         <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
           <SectionHeading
             kicker="Visi & misi"
