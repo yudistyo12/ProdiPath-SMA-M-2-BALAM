@@ -175,9 +175,9 @@
 }
 
 .landing-input:focus {
-  border-color: #2563eb;
+  border-color: #059669;
   background: #fff;
-  box-shadow: 0 0 0 4px rgb(37 99 235 / 13%);
+  box-shadow: 0 0 0 4px rgb(5 150 105 / 14%);
 }
 
 .landing-submit {
@@ -201,8 +201,8 @@
 
 .landing-step:hover {
   transform: translateY(-5px);
-  border-color: rgb(147 197 253 / 55%);
-  background: linear-gradient(145deg, rgb(37 99 235 / 20%), rgb(255 255 255 / 7%));
+  border-color: rgb(110 231 183 / 55%);
+  background: linear-gradient(145deg, rgb(5 150 105 / 22%), rgb(255 255 255 / 8%));
   box-shadow: 0 16px 36px rgb(2 6 23 / 18%), inset 0 1px rgb(255 255 255 / 10%);
 }
 
@@ -376,10 +376,17 @@
 }
 
 .recommendation-range {
+  --range-progress: 50%;
   appearance: none;
   height: 7px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #059669, #34a37b);
+  background: linear-gradient(
+    90deg,
+    #047857 0%,
+    #10b981 var(--range-progress),
+    #e2ebe6 var(--range-progress),
+    #e2ebe6 100%
+  );
   accent-color: #047857;
 }
 
