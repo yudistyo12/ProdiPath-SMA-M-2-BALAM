@@ -28,13 +28,8 @@
 
 .star-border__trail,
 .star-border__head {
-  filter: drop-shadow(0 0 var(--star-border-glow) var(--star-border-color));
   animation: star-border-orbit var(--star-border-duration) linear infinite;
   animation-direction: var(--star-border-direction);
-}
-
-.star-border__head {
-  filter: drop-shadow(0 0 calc(var(--star-border-glow) * 1.5) var(--star-border-color));
 }
 
 .star-border__content {
