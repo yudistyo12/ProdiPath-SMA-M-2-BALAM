@@ -31,7 +31,14 @@ const MARQUEE_ITEMS = [
   'Berilmu dan berbudaya',
 ];
 
-function SectionHeading({ kicker, title, description, align = 'left', tone = 'light' }) {
+function SectionHeading({
+  kicker,
+  title,
+  description,
+  align = 'left',
+  tone = 'light',
+  titleSizeClassName = 'text-3xl sm:text-4xl lg:text-[2.75rem]',
+}) {
   const centered = align === 'center';
   return (
     <div className={`${centered ? 'mx-auto text-center' : ''} max-w-2xl`}>
@@ -41,7 +48,7 @@ function SectionHeading({ kicker, title, description, align = 'left', tone = 'li
       </p>
       <h2
         data-reveal
-        className={`mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem] ${
+        className={`mt-4 ${titleSizeClassName} font-black leading-tight tracking-tight ${
           tone === 'dark' ? 'text-white' : 'text-slate-900'
         }`}
       >
@@ -119,6 +126,7 @@ export default function SchoolSections({ onNavigate }) {
               kicker="Profil sekolah"
               title={`Mengenal ${schoolProfile.name}`}
               description={schoolProfile.description}
+              titleSizeClassName="text-3xl sm:text-4xl lg:text-[2.5rem]"
             />
 
             <blockquote data-reveal className="school-motto mt-8">
